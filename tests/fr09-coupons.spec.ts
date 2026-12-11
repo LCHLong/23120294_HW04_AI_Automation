@@ -1,0 +1,182 @@
+// Draft: FR-09 Discount Coupons data-driven Playwright spec
+// TODO(human-review): verify selectors, assertions, and cross-browser stability
+import { test, expect, Page } from '@playwright/test';
+import fs from 'fs';
+import path from 'path';
+
+interface CouponTestCase {
+  id: string;
+  category: 'positive' | 'negative' | 'edge';
+  description: string;
+  orderTotal: number;
+  updatedOrderTotal?: number;
+  couponCode: string;
+  action: 'apply' | 'check_disabled' | 'apply_then_edit_total' | 'checkout_then_reapply';
+  expectedStatus?: number;
+  expectedOutcome: 'success' | 'error' | 'disabled' | 'reset';
+  expectedMessageContains?: string;
+  expectedDiscountPattern?: string;
+  expectedFinalPattern?: string;
+  expectedErrorContains?: string;
+  expectedUpdatedTotalPattern?: string;
+  isKnownSutBug?: boolean;
+  bugId?: string;
+}
+
+const dataPath = path.resolve(__dirname, '../data/fr09-coupons.json');
+const testCases: CouponTestCase[] = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
+const bugScreenshotDir = path.resolve(__dirname, '../screenshots/bugs');
+const API_BASE = 'http://localhost:3000';
+
+async function loginViaUI(page: Page, email: string, password: string) {
+  await page.goto('/login');
+  const form = page.locator('form');
+  await form.locator('input').nth(0).fill(email);
+  await form.locator('input').nth(1).fill(password);
+  await Promise.all([
+    page.waitForURL((url) => url.pathname === '/'),
+    form.locator('button[type="submit"]').click(),
+  ]);
+}
+
+async function addProductAndGoToCheckout(page: Page) {
+  const firstAddBtn = page.locator('button:has-text("Thêm vào giỏ")').first();
+  await expect(firstAddBtn).toBeVisible();
+  await firstAddBtn.click();
+
+  await page.locator('header a[href="/cart"]').click();
+  await expect(page).toHaveURL(/\/cart$/);
+
+  const checkoutBtn = page.locator('button:has-text("Tiến hành thanh toán")');
+  await expect(checkoutBtn).toBeVisible();
+  await checkoutBtn.click();
+  await expect(page).toHaveURL(/\/checkout$/);
+  await expect(page.locator('h2:has-text("Xác Nhận Đơn Hàng")')).toBeVisible();
+}
+
+test.describe('FR-09: Discount Coupons (Data-Driven)', () => {
+  test.beforeAll(() => {
+    fs.mkdirSync(bugScreenshotDir, { recursive: true });
+  });
+
+  for (const tc of testCases) {
+    test(`${tc.id}: ${tc.description}`, async ({ page, request }, testInfo) => {
+      let email = 'test@eshop.com';
+      const password = 'Test1234!';
+
+      if (tc.action === 'checkout_then_reapply') {
+        const uniqueSuffix = `${Date.now()}_${Math.floor(Math.random() * 100000)}`;
+        email = `coupon_user_${uniqueSuffix}@eshop.com`;
+        const regRes = await request.post(`${API_BASE}/api/register`, {
+          data: { name: 'Coupon Tester', email, password },
+        });
+        expect(regRes.status()).toBe(200);
+      }
+
+      await loginViaUI(page, email, password);
+      await addProductAndGoToCheckout(page);
+
+      const totalInput = page.locator('input[type="number"]');
+      const couponInput = page.locator('input[placeholder="Nhập mã giảm giá..."]');
+      const applyBtn = page.locator('button:has-text("Áp dụng")');
+      const errorMsg = page.locator('p.text-red-600');
+      const successBox = page.locator('div.text-green-700');
+      const grandTotal = page.locator('span.font-bold.text-xl');
+
+      await totalInput.fill(String(tc.orderTotal));
+      await expect(totalInput).toHaveValue(String(tc.orderTotal));
+
+      await couponInput.fill(tc.couponCode);
+      await expect(couponInput).toHaveValue(tc.couponCode);
+
+      if (tc.action === 'check_disabled') {
+        await expect(applyBtn).toBeDisabled();
+        return;
+      }
+
+      await expect(applyBtn).toBeEnabled();
+
+      if (tc.action === 'apply_then_edit_total') {
+        const [applyRes] = await Promise.all([
+          page.waitForResponse((res) => res.url().includes('/api/apply-coupon')),
+          applyBtn.click(),
+        ]);
+        expect(applyRes.status()).toBe(tc.expectedStatus);
+        await expect(successBox).toBeVisible();
+
+        await totalInput.fill(String(tc.updatedOrderTotal));
+        await expect(totalInput).toHaveValue(String(tc.updatedOrderTotal));
+        await expect(successBox).not.toBeVisible();
+        await expect(errorMsg).not.toBeVisible();
+        await expect(grandTotal).toContainText(new RegExp(tc.expectedUpdatedTotalPattern!));
+        return;
+      }
+
+      if (tc.action === 'checkout_then_reapply') {
+        // First apply & complete checkout
+        const [firstApplyRes] = await Promise.all([
+          page.waitForResponse((res) => res.url().includes('/api/apply-coupon')),
+          applyBtn.click(),
+        ]);
+        expect(firstApplyRes.status()).toBe(200);
+        await expect(successBox).toBeVisible();
+
+        const confirmBtn = page.locator('button:has-text("Xác Nhận Thanh Toán")');
+        const [usageRes] = await Promise.all([
+          page.waitForResponse((res) => res.url().includes('/api/coupon-usage')),
+          confirmBtn.click(),
+        ]);
+        expect(usageRes.status()).toBe(200);
+        await expect(page.locator('h2:has-text("Thanh toán thành công!")')).toBeVisible();
+
+        // Navigate back via SPA ("Quay lại trang chủ") so AuthContext user remains loaded
+        await page.locator('button:has-text("Quay lại trang chủ")').click();
+        await expect(page).toHaveURL((url) => url.pathname === '/');
+        await addProductAndGoToCheckout(page);
+        await totalInput.fill(String(tc.orderTotal));
+        await couponInput.fill(tc.couponCode);
+
+        const [secondApplyRes] = await Promise.all([
+          page.waitForResponse((res) => res.url().includes('/api/apply-coupon')),
+          applyBtn.click(),
+        ]);
+        expect(secondApplyRes.status()).toBe(tc.expectedStatus);
+        await expect(errorMsg).toBeVisible();
+        await expect(errorMsg).toContainText(tc.expectedErrorContains!);
+        return;
+      }
+
+      // Standard 'apply' action
+      const [applyRes] = await Promise.all([
+        page.waitForResponse((res) => res.url().includes('/api/apply-coupon')),
+        applyBtn.click(),
+      ]);
+
+      if (tc.isKnownSutBug) {
+        // Wait deterministically for UI feedback (success or error) before capturing bug evidence
+        await expect(successBox.or(errorMsg)).toBeVisible();
+        const screenshotName = `fr09-${tc.bugId || tc.id}-${testInfo.project.name}.png`;
+        await page.screenshot({
+          path: path.join(bugScreenshotDir, screenshotName),
+          fullPage: true,
+        });
+      }
+
+      expect(applyRes.status()).toBe(tc.expectedStatus);
+
+      if (tc.expectedOutcome === 'success') {
+        await expect(successBox).toBeVisible();
+        await expect(successBox).toContainText(tc.expectedMessageContains!);
+        const savingsText = await successBox.locator('strong').nth(0).innerText();
+        const finalText = await successBox.locator('strong').nth(1).innerText();
+        expect(savingsText).toMatch(new RegExp(tc.expectedDiscountPattern!));
+        expect(finalText).toMatch(new RegExp(tc.expectedFinalPattern!));
+        await expect(grandTotal).toContainText(new RegExp(tc.expectedFinalPattern!));
+      } else if (tc.expectedOutcome === 'error') {
+        await expect(errorMsg).toBeVisible();
+        await expect(errorMsg).toContainText(tc.expectedErrorContains!);
+        await expect(successBox).not.toBeVisible();
+      }
+    });
+  }
+});
