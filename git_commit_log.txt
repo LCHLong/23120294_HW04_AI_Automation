@@ -1,3 +1,23 @@
+commit 73685eed0e154fc6257dd07f44be7f08d5610167
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:57:25 +0700
+
+    docs: generate .docx versions of main_report, bug_report, and ai_audit_report via pandoc
+
+ docs/ai_audit_report.docx | Bin 0 -> 16953 bytes
+ docs/bug_report.docx      | Bin 0 -> 16422 bytes
+ docs/main_report.docx     | Bin 0 -> 17225 bytes
+ 3 files changed, 0 insertions(+), 0 deletions(-)
+
+commit d297baf55dd0474874af3cb671b364f2cff74eed
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:55:05 +0700
+
+    docs: update git_commit_log.txt
+
+ git_commit_log.txt | 35 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+
 commit ad00de2281efd61fa747d32c78631d634c119f42
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 22:55:04 +0700
