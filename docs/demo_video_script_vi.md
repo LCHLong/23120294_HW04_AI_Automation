@@ -14,7 +14,7 @@
   hostname
   ```
 - **Lời thoại:**
-  > "Xin chào thầy/cô và các bạn. Mình là Long, MSSV 23120294. Đây là video demo bài tập HW04 – Automation Testing cho hệ thống EShop SUT. Trước hết, mình xin chạy lệnh `whoami` và `hostname` trên terminal để xác nhận môi trường thực thi thực tế trên máy của mình."
+  > "Xin chào thầy/cô và các bạn. Mình là Lê Chí Hoàng Long, MSSV 23120294. Đây là video demo bài tập HW04 – Automation Testing cho hệ thống EShop SUT. Trước hết, mình xin chạy lệnh `whoami` và `hostname` trên terminal để xác nhận môi trường thực thi thực tế trên máy của mình."
 
 ## Phần 2: Tổng quan kiến trúc & Agent Skill (0:45 – 1:45)
 - **Thao tác màn hình:** Mở cấu trúc thư mục `hw04-automation/`, mở file `.agents/skills/hw04-playwright-automation/SKILL.md`, `playwright.config.ts`, và các file dữ liệu trong `data/`.

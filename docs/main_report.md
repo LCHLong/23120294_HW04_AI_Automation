@@ -3,7 +3,7 @@
 ## 1. Thông Tin Chung
 - **Môn học:** Kiểm thử phần mềm (CS423 / CSC13003 – FIT@HCMUS)
 - **Bài tập:** HW04 – Automation Testing (Chiến lược AI-First kết hợp Human Review)
-- **Sinh viên thực hiện:** Long
+- **Sinh viên thực hiện:** Lê Chí Hoàng Long
 - **MSSV:** `23120294`
 - **Hệ thống được kiểm thử (SUT):** EShop (`eshop-sut` — Web Storefront React/Vite cổng `5173`, Web Admin React/Vite cổng `5174`, Backend Node.js/Express + SQLite cổng `3000`)
 - **Công cụ tự động hóa:** Playwright v1.61.1 (TypeScript) trên 3 trình duyệt: Chromium, Firefox, WebKit
@@ -99,5 +99,5 @@ hw04-automation/
 ---
 
 ## 6. Lỗi Thực Tế Phát Hiện & Các Ca Không Tự Động Hóa
-- Toàn bộ lỗi thực tế của SUT được ghi nhận chi tiết kèm ảnh chụp màn hình trong [bug_report.md](file:///Users/macbookpro/Documents/Nam_4/2_HK1/1_KiemThu/Homework/HW07/hw04-automation/docs/bug_report.md).
+- Toàn bộ lỗi thực tế của SUT được ghi nhận chi tiết theo góc nhìn kiểm thử hộp đen (black-box) kèm 14 ảnh chụp màn hình trong [bug_report.md](file:///Users/macbookpro/Documents/Nam_4/2_HK1/1_KiemThu/Homework/HW07/hw04-automation/docs/bug_report.md).
 - **Các test case không tự động hóa:** Không có — 42/42 test case đã được tự động hóa hoàn chỉnh và chạy thành công trên cả 3 trình duyệt.
