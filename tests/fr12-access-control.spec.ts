@@ -1,5 +1,4 @@
-// Draft: FR-12 Access Control data-driven Playwright spec
-// TODO(human-review): verify selectors, assertions, and cross-browser stability
+// Reviewed: FR-12 Access Control — refined selectors, waits, and test isolation
 import { test, expect, Page } from '@playwright/test';
 import * as fs from 'fs';
 import * as path from 'path';
