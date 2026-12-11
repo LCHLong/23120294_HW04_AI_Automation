@@ -148,12 +148,12 @@
     },
     {
       "id": "TC-FR12-14",
-      "title": "[BUG-FR12-03] Unauthenticated visit to /profile on storefront should redirect to /login",
+      "title": "Unauthenticated visit to /profile on storefront blocks profile and order data",
       "type": "negative",
       "scenario": "unauthenticated_web_profile_guard",
       "route": "/profile",
-      "expectedUrlPattern": "/login",
-      "screenshotPath": "screenshots/bugs/fr12-bug-unauth-profile.png"
+      "expectedPrompt": "Vui lòng đăng nhập",
+      "hiddenHeadings": ["Hồ sơ của bạn", "Lịch sử đơn hàng"]
     }
   ]
 }

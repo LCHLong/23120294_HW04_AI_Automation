@@ -37,11 +37,11 @@
 | **Số chức năng tự động hóa** | 3 (FR-01 Đăng ký tài khoản, FR-09 Mã giảm giá, FR-12 Kiểm soát truy cập) |
 | **Tổng số test case tự động hóa** | 42 (14 ca / chức năng) |
 | **Tổng số lượt thực thi (3 trình duyệt)** | 126 (42 ca × 3 trình duyệt: Chromium, Firefox, WebKit) |
-| **Số lượt Pass** | 99 (33 / trình duyệt) |
-| **Số lượt Fail** | 27 (9 / trình duyệt — 100% là lỗi thực sự của SUT, 0 lỗi script, 0 flaky) |
+| **Số lượt Pass** | 102 (34 / trình duyệt) |
+| **Số lượt Fail** | 24 (8 / trình duyệt — 100% là lỗi thực sự của SUT, 0 lỗi script, 0 flaky) |
 | **Số lượt Skipped** | 0 |
 | **Số lượt chạy trình duyệt (Browser Runs)** | 9 (3 chức năng × 3 trình duyệt) |
-| **Số lỗi SUT phát hiện** | 9 ca fail nhất quán thuộc 8 nhóm lỗi (14 ảnh chụp trong `screenshots/bugs/`) |
+| **Số lỗi SUT phát hiện** | 8 lỗi thực tế (3 FR-01, 3 FR-09, 2 FR-12 — 13 ảnh chụp trong `screenshots/bugs/`) |
 | **Link Video Demo** | `<INSERT_YOUTUBE_UNLISTED_LINK>` |
 
 ---
@@ -52,7 +52,7 @@
 |---|---|---|---|---|
 | 1 | Task 1 – Chức năng A (FR-01: Đăng ký tài khoản) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
 | 1 | Task 1 – Chức năng B (FR-09: Mã giảm giá) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
-| 1 | Task 1 – Chức năng C (FR-12: Kiểm soát truy cập) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
+| 1 | Task 1 – Chức năng C (FR-12: Kiểm soát truy cập) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (36 pass / 6 SUT-bug fail) |
 | 2 | Task 2 – Video Demo (Tiếng Việt, >=5 phút, `whoami`/`hostname`, 1+ AI fix) | 15 | 0 | Kịch bản sẵn sàng tại `docs/demo_video_script_vi.md`; sinh viên tự quay & gắn link trước khi nộp |
 | 3 | Agent Skills (`hw04-playwright-automation`) | 10 | 10 | Skill tái sử dụng tại `.agents/skills/hw04-playwright-automation/SKILL.md` |
 | | **Tổng cộng** | **100** | **85** | *(Cập nhật thành 100 sau khi quay và gắn link Video Demo)* |

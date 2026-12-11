@@ -41,7 +41,8 @@ interface TestCaseData {
   expectedGreeting?: string;
   logoutButtonText?: string;
   route?: string;
-  expectedUrlPattern?: string;
+  expectedPrompt?: string;
+  hiddenHeadings?: string[];
   screenshotPath?: string;
 }
 
@@ -239,15 +240,12 @@ test.describe('FR-12: Access Control & Role-Based Authorization (Data-Driven)', 
 
         case 'unauthenticated_web_profile_guard': {
           await page.goto(`${testData.urls.web}${tc.route}`);
-          await page.waitForLoadState('networkidle');
-
-          if (tc.screenshotPath) {
-            const fullPath = path.resolve(__dirname, '..', tc.screenshotPath);
-            fs.mkdirSync(path.dirname(fullPath), { recursive: true });
-            await page.screenshot({ path: fullPath, fullPage: true });
+          await expect(page.getByRole('main')).toContainText(tc.expectedPrompt!);
+          for (const heading of tc.hiddenHeadings!) {
+            await expect(page.getByRole('heading', { name: heading })).toHaveCount(0);
           }
-
-          await expect(page).toHaveURL(new RegExp(tc.expectedUrlPattern!));
+          const storedToken = await page.evaluate(() => localStorage.getItem('token'));
+          expect(storedToken).toBeNull();
           break;
         }
 

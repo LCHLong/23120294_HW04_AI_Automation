@@ -67,11 +67,11 @@ hw04-automation/
 |---|---|---|---|---|---|
 | **FR-01:** Đăng ký tài khoản (`fr01-register.spec.ts`) | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 browser runs (42 ca) |
 | **FR-09:** Mã giảm giá (`fr09-coupons.spec.ts`) | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 browser runs (42 ca) |
-| **FR-12:** Kiểm soát truy cập (`fr12-access-control.spec.ts`) | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 browser runs (42 ca) |
-| **Tổng cộng** | **42** | **33 / 9** | **33 / 9** | **33 / 9** | **9 browser runs (126 lượt chạy)** |
+| **FR-12:** Kiểm soát truy cập (`fr12-access-control.spec.ts`) | 14 | 12 / 2 | 12 / 2 | 12 / 2 | 3 browser runs (42 ca) |
+| **Tổng cộng** | **42** | **34 / 8** | **34 / 8** | **34 / 8** | **9 browser runs (126 lượt chạy)** |
 
-- **Tổng kết:** **99 Pass / 27 Fail / 0 Skipped**.
-- Toàn bộ **27 ca Fail** (9 ca trên mỗi trình duyệt, đồng nhất 100% giữa Chromium, Firefox và WebKit) đều là **lỗi thực sự của SUT (Genuine SUT Bugs)**, không có lỗi script hay test chập chờn (flaky).
+- **Tổng kết:** **102 Pass / 24 Fail / 0 Skipped**.
+- Toàn bộ **24 ca Fail** (8 ca trên mỗi trình duyệt, đồng nhất 100% giữa Chromium, Firefox và WebKit) đều là **lỗi thực sự của SUT (Genuine SUT Bugs)**, không có lỗi script hay test chập chờn (flaky).
 
 ---
 
@@ -89,6 +89,7 @@ hw04-automation/
 3. **FR-12 (`fr12-access-control.spec.ts`):**
    - *Sai loại input & nhãn nút bấm (`TC-FR12-11`):* AI suy đoán trang `/login` dùng `input[type="email"]` và nút `"Đăng nhập"`, gây timeout. Khi đọc `eshop-sut/frontend-web/src/pages/Login.jsx`, thực tế cả 2 ô đều có `type="text"` (`Username` / `Mật khẩu`) và nút bấm là `"Sign In"`. Đã sửa lại hàm `web_user_login` theo đúng DOM thực tế.
    - *Khóa nhầm tài khoản Admin dùng chung (`TC-FR12-05`):* AI dùng `admin@eshop.com` cho test đăng nhập sai mật khẩu, kích hoạt cơ chế khóa tài khoản của `server.js` (`login_attempts += 2`, khóa từ `>= 3`) làm hỏng các test sau. Đã đổi sang `nonexistent_admin@eshop.com`.
+   - *Chuẩn hóa kỳ vọng bảo vệ `/profile` (`TC-FR12-14`):* Khẳng định đúng hành vi an toàn của SUT khi chưa đăng nhập (hiển thị `"Vui lòng đăng nhập"`, ẩn nội dung hồ sơ/đơn hàng và giữ `token === null`).
 
 ### 5.2 Vì sao AI bỏ sót các vấn đề trên?
 - **Thiếu ngữ cảnh mã nguồn thực tế:** Khi không đọc trước JSX và route Express, mô hình AI thường suy đoán selector và mã HTTP theo thói quen phổ biến thay vì cấu trúc thực của `eshop-sut`.

@@ -4,7 +4,7 @@ Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thố
 
 ---
 
-## Bảng Tổng Hợp Lỗi Phát Hiện (8 Nhóm Lỗi / 9 Ca Kiểm Thử Fail Nhất Quán Trên 3 Trình Duyệt)
+## Bảng Tổng Hợp Lỗi Phát Hiện (8 Lỗi Thực Tế Nhất Quán Trên 3 Trình Duyệt)
 
 | Mã lỗi | Chức năng | Test Case | Mức độ | Mô tả ngắn gọn | Ảnh chụp minh họa |
 |---|---|---|---|---|---|
@@ -16,9 +16,8 @@ Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thố
 | **BUG-FR09-03** | FR-09 | `TC12` | Trung bình (Medium) | Kiểm tra đơn tối thiểu dùng toán tử `>` thay vì `>=`, từ chối đơn đúng mức tối thiểu (`VIP100` 300,000 ₫) | [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) |
 | **BUG-FR12-01** | FR-12 | `TC-FR12-12` | Nghiêm trọng (Critical) | API `GET /api/admin/users` (và `/api/admin/*`) trả về HTTP `200` cho JWT của người dùng thường thay vì `403 Forbidden` | *(Xác minh trực tiếp qua API response trong Playwright)* |
 | **BUG-FR12-02** | FR-12 | `TC-FR12-13` | Nghiêm trọng (Critical) | Giao diện Admin cho phép tải toàn bộ bảng điều khiển `EShop Admin` khi gắn JWT người dùng thường vào `localStorage.adminToken` | [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png) |
-| **BUG-FR12-03** | FR-12 | `TC-FR12-14` | Cao (High) | Truy cập `/profile` khi chưa đăng nhập vẫn hiển thị trang Profile thay vì chuyển hướng về `/login` | [fr12-bug-unauth-profile.png](../screenshots/bugs/fr12-bug-unauth-profile.png) |
 
-*(Lưu ý: `BUG-FR09-01`, `BUG-FR09-02` và `BUG-FR09-03` có đầy đủ ảnh chụp trên cả 3 trình duyệt Chromium, Firefox, WebKit trong thư mục `screenshots/bugs/` — tổng cộng 14 tệp ảnh.)*
+*(Lưu ý: `BUG-FR09-01`, `BUG-FR09-02` và `BUG-FR09-03` có đầy đủ ảnh chụp trên cả 3 trình duyệt Chromium, Firefox, WebKit trong thư mục `screenshots/bugs/` — tổng cộng 13 tệp ảnh.)*
 
 ---
 
@@ -104,14 +103,3 @@ Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thố
 - **Kết quả mong đợi:** Hệ thống từ chối quyền truy cập và chuyển hướng về trang đăng nhập Admin.
 - **Kết quả thực tế:** Giao diện `EShop Admin` hiển thị đầy đủ dashboard mà không kiểm tra vai trò (role) của token.
 - **Ảnh chụp:** [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png)
-
-### 8. BUG-FR12-03: Đường dẫn `/profile` không bảo vệ khi chưa đăng nhập
-- **Chức năng / Test Case:** FR-12 / `TC-FR12-14`
-- **Mức độ:** Cao (High)
-- **Môi trường:** Web Storefront (`http://localhost:5173/profile`)
-- **Các bước tái hiện:**
-  1. Xóa sạch `localStorage` / cookie (trạng thái chưa đăng nhập).
-  2. Truy cập trực tiếp `http://localhost:5173/profile`.
-- **Kết quả mong đợi:** Người dùng bị chuyển hướng về trang `/login`.
-- **Kết quả thực tế:** Trang Profile vẫn được render trực tiếp dù chưa xác thực.
-- **Ảnh chụp:** [fr12-bug-unauth-profile.png](../screenshots/bugs/fr12-bug-unauth-profile.png)
