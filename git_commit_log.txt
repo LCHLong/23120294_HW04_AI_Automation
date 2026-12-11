@@ -1,3 +1,25 @@
+commit 0dcd3dd86a89478e18aa58b7b035d570cef369fa
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 23:35:57 +0700
+
+    docs: add GitHub Issues evidence screenshots to bug_report (MD, PDF, DOCX)
+
+ docs/bug_report.docx                               | Bin 16933 -> 17371 bytes
+ docs/bug_report.md                                 |   8 ++++++++
+ docs/bug_report.pdf                                | Bin 477856 -> 489748 bytes
+ .../github-issues/github-issue-18-detail.png       | Bin 0 -> 645356 bytes
+ screenshots/github-issues/github-issues-list.png   | Bin 0 -> 704978 bytes
+ 5 files changed, 8 insertions(+)
+
+commit 931e94bf5e60e82b10bf690e467c70542b934971
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 23:23:14 +0700
+
+    docs: update git_commit_log.txt
+
+ git_commit_log.txt | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
 commit 10054bdc9e46aff5afc706ba8fffe155e46fef94
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 23:23:13 +0700
