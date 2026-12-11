@@ -1,3 +1,21 @@
+commit d1e51182c17ea9d08625cf53aaf4740a2d998271
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 23:38:32 +0700
+
+    docs: add repo_links.txt summarizing all repository URLs and purposes
+
+ repo_links.txt | 38 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+
+commit d9428162b930d471dcdfb2b11d55d8096f452a4c
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 23:35:58 +0700
+
+    docs: update git_commit_log.txt
+
+ git_commit_log.txt | 22 ++++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
+
 commit 0dcd3dd86a89478e18aa58b7b035d570cef369fa
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 23:35:57 +0700
