@@ -2,6 +2,8 @@
 
 - **Sinh viên thực hiện:** Lê Chí Hoàng Long
 - **MSSV:** `23120294`
+- **Repository GitHub:** [https://github.com/LCHLong/23120294_HW04_AI_Automation](https://github.com/LCHLong/23120294_HW04_AI_Automation)
+- **Trang GitHub Issues:** [https://github.com/KTPM2026/HW04/issues](https://github.com/KTPM2026/HW04/issues) (`#11`–`#18`)
 
 Tài liệu này tổng hợp toàn bộ **8 lỗi thực sự** của Hệ thống được kiểm thử (**EShop SUT**) được phát hiện theo góc nhìn kiểm thử hộp đen (black-box) trong quá trình chạy bộ kiểm thử tự động Playwright trên cả 3 trình duyệt (Chromium, Firefox, WebKit) cho 3 chức năng: **FR-01 (Đăng ký tài khoản)**, **FR-09 (Mã giảm giá)** và **FR-12 (Kiểm soát truy cập)**.
 
@@ -11,16 +13,16 @@ Tài liệu này tổng hợp toàn bộ **8 lỗi thực sự** của Hệ th�
 
 Thư mục `screenshots/bugs/` chứa đầy đủ **14 tệp ảnh chụp** minh chứng (3 ảnh cho FR-01, 9 ảnh cho FR-09 trên 3 trình duyệt, và 2 ảnh cho FR-12).
 
-| Mã lỗi | Chức năng | Test Case | Mức độ | Mô tả ngắn gọn | Ảnh chụp minh họa |
-|---|---|---|---|---|---|
-| **BUG-FR01-01** | FR-01 | `TC11` | Cao (High) | Hệ thống từ chối mật khẩu hợp lệ có ký tự đặc biệt `!` (`Test1234!`) với thông báo `"Mật khẩu quá yếu!..."` | [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png) |
-| **BUG-FR01-02** | FR-01 | `TC12` | Cao (High) | Hệ thống chấp nhận chuỗi không phải định dạng email (`not-an-email-format`, HTTP `200`), không hiển thị lỗi và chuyển thẳng sang `/login` | [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png) |
-| **BUG-FR01-03** | FR-01 | `TC13` | Nghiêm trọng (Critical) | Hệ thống cho phép đăng ký trùng email đã tồn tại (`test@eshop.com`, HTTP `200`), không hiển thị lỗi và chuyển thẳng sang `/login` | [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png) |
-| **BUG-FR09-01** | FR-09 | `TC04` | Nghiêm trọng (Critical) | Áp dụng mã giảm giá theo phần trăm `SAVE10` (`10%`) cho đơn `1,000,000 ₫` làm tiền giảm thành `-9,000,000 ₫` và tổng tiền tăng vọt lên `10,000,000 ₫` | [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png) |
-| **BUG-FR09-02** | FR-09 | `TC11` | Trung bình (Medium) | Đơn hàng có tổng tiền đúng bằng ngưỡng tối thiểu `500,000 ₫` bị từ chối khi áp dụng mã `BIGBUY` | [fr09-bug-min-order-boundary-bigbuy-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png) |
-| **BUG-FR09-03** | FR-09 | `TC12` | Trung bình (Medium) | Đơn hàng có tổng tiền đúng bằng ngưỡng tối thiểu `300,000 ₫` bị từ chối khi áp dụng mã `VIP100` | [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) |
-| **BUG-FR12-01** | FR-12 | `TC-FR12-12` | Nghiêm trọng (Critical) | API `GET /api/admin/users` trả về HTTP `200 OK` kèm danh sách người dùng khi gọi bằng token của tài khoản khách hàng thường thay vì `403 Forbidden` | [fr12-bug-api-rbac-200.png](../screenshots/bugs/fr12-bug-api-rbac-200.png) |
-| **BUG-FR12-02** | FR-12 | `TC-FR12-13` | Nghiêm trọng (Critical) | Giao diện Admin cho phép tải toàn bộ bảng điều khiển `EShop Admin` khi dùng token của tài khoản khách hàng thường | [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png) |
+| Mã lỗi | Chức năng | Test Case | Mức độ | GitHub Issue | Mô tả ngắn gọn | Ảnh chụp minh họa |
+|---|---|---|---|---|---|---|
+| **BUG-FR01-01** | FR-01 | `TC11` | Cao (High) | [#11](https://github.com/KTPM2026/HW04/issues/11) | Hệ thống từ chối mật khẩu hợp lệ có ký tự đặc biệt `!` (`Test1234!`) với thông báo `"Mật khẩu quá yếu!..."` | [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png) |
+| **BUG-FR01-02** | FR-01 | `TC12` | Cao (High) | [#12](https://github.com/KTPM2026/HW04/issues/12) | Hệ thống chấp nhận chuỗi không phải định dạng email (`not-an-email-format`, HTTP `200`), không hiển thị lỗi và chuyển thẳng sang `/login` | [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png) |
+| **BUG-FR01-03** | FR-01 | `TC13` | Nghiêm trọng (Critical) | [#13](https://github.com/KTPM2026/HW04/issues/13) | Hệ thống cho phép đăng ký trùng email đã tồn tại (`test@eshop.com`, HTTP `200`), không hiển thị lỗi và chuyển thẳng sang `/login` | [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png) |
+| **BUG-FR09-01** | FR-09 | `TC04` | Nghiêm trọng (Critical) | [#14](https://github.com/KTPM2026/HW04/issues/14) | Áp dụng mã giảm giá theo phần trăm `SAVE10` (`10%`) cho đơn `1,000,000 ₫` làm tiền giảm thành `-9,000,000 ₫` và tổng tiền tăng vọt lên `10,000,000 ₫` | [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png) |
+| **BUG-FR09-02** | FR-09 | `TC11` | Trung bình (Medium) | [#15](https://github.com/KTPM2026/HW04/issues/15) | Đơn hàng có tổng tiền đúng bằng ngưỡng tối thiểu `500,000 ₫` bị từ chối khi áp dụng mã `BIGBUY` | [fr09-bug-min-order-boundary-bigbuy-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png) |
+| **BUG-FR09-03** | FR-09 | `TC12` | Trung bình (Medium) | [#16](https://github.com/KTPM2026/HW04/issues/16) | Đơn hàng có tổng tiền đúng bằng ngưỡng tối thiểu `300,000 ₫` bị từ chối khi áp dụng mã `VIP100` | [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) |
+| **BUG-FR12-01** | FR-12 | `TC-FR12-12` | Nghiêm trọng (Critical) | [#17](https://github.com/KTPM2026/HW04/issues/17) | API `GET /api/admin/users` trả về HTTP `200 OK` kèm danh sách người dùng khi gọi bằng token của tài khoản khách hàng thường thay vì `403 Forbidden` | [fr12-bug-api-rbac-200.png](../screenshots/bugs/fr12-bug-api-rbac-200.png) |
+| **BUG-FR12-02** | FR-12 | `TC-FR12-13` | Nghiêm trọng (Critical) | [#18](https://github.com/KTPM2026/HW04/issues/18) | Giao diện Admin cho phép tải toàn bộ bảng điều khiển `EShop Admin` khi dùng token của tài khoản khách hàng thường | [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png) |
 
 ---
 

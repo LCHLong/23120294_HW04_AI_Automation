@@ -2,7 +2,8 @@
 
 - **Sinh viên thực hiện:** Lê Chí Hoàng Long
 - **Mã số sinh viên (MSSV):** `23120294`
-- **Repository GitHub công khai:** `<INSERT_PUBLIC_GITHUB_REPO_URL>`
+- **Repository GitHub công khai:** [https://github.com/LCHLong/23120294_HW04_AI_Automation](https://github.com/LCHLong/23120294_HW04_AI_Automation)
+- **Trang GitHub Issues (8 lỗi SUT):** [https://github.com/KTPM2026/HW04/issues](https://github.com/KTPM2026/HW04/issues) (`#11`–`#18`)
 - **Video Demo (YouTube Unlisted):** `<INSERT_YOUTUBE_UNLISTED_LINK>`
 
 ---
@@ -41,7 +42,7 @@
 | **Số lượt Fail** | 24 (8 / trình duyệt — 100% là lỗi thực sự của SUT, 0 lỗi script, 0 flaky) |
 | **Số lượt Skipped** | 0 |
 | **Số lượt chạy trình duyệt (Browser Runs)** | 9 (3 chức năng × 3 trình duyệt) |
-| **Số lỗi SUT phát hiện** | 8 lỗi thực tế (3 FR-01, 3 FR-09, 2 FR-12 — 14 ảnh chụp trong `screenshots/bugs/`) |
+| **Số lỗi SUT phát hiện** | 8 lỗi thực tế (3 FR-01, 3 FR-09, 2 FR-12 — 14 ảnh chụp trong `screenshots/bugs/`, đã log lên [KTPM2026/HW04#11–18](https://github.com/KTPM2026/HW04/issues)) |
 | **Link Video Demo** | `<INSERT_YOUTUBE_UNLISTED_LINK>` |
 
 ---

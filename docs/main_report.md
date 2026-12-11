@@ -8,6 +8,7 @@
 - **Hệ thống được kiểm thử (SUT):** EShop (`eshop-sut` — Web Storefront React/Vite cổng `5173`, Web Admin React/Vite cổng `5174`, Backend Node.js/Express + SQLite cổng `3000`)
 - **Công cụ tự động hóa:** Playwright v1.61.1 (TypeScript) trên 3 trình duyệt: Chromium, Firefox, WebKit
 - **Định danh báo cáo HTML:** Cấu hình trong `playwright.config.ts` hiển thị `Run by: 23120294 | Timestamp: <ISO-8601>`
+- **Repository GitHub công khai:** [https://github.com/LCHLong/23120294_HW04_AI_Automation](https://github.com/LCHLong/23120294_HW04_AI_Automation)
 
 ---
 
@@ -99,5 +100,5 @@ hw04-automation/
 ---
 
 ## 6. Lỗi Thực Tế Phát Hiện & Các Ca Không Tự Động Hóa
-- Toàn bộ lỗi thực tế của SUT được ghi nhận chi tiết theo góc nhìn kiểm thử hộp đen (black-box) kèm 14 ảnh chụp màn hình trong [bug_report.md](file:///Users/macbookpro/Documents/Nam_4/2_HK1/1_KiemThu/Homework/HW07/hw04-automation/docs/bug_report.md).
+- Toàn bộ lỗi thực tế của SUT được ghi nhận chi tiết theo góc nhìn kiểm thử hộp đen (black-box) kèm 14 ảnh chụp màn hình trong [bug_report.md](file:///Users/macbookpro/Documents/Nam_4/2_HK1/1_KiemThu/Homework/HW07/hw04-automation/docs/bug_report.md) và đã được báo cáo đầy đủ trên trang GitHub Issues tại [https://github.com/KTPM2026/HW04/issues](https://github.com/KTPM2026/HW04/issues) (`#11`–`#18`).
 - **Các test case không tự động hóa:** Không có — 42/42 test case đã được tự động hóa hoàn chỉnh và chạy thành công trên cả 3 trình duyệt.
