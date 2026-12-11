@@ -1,3 +1,38 @@
+commit ad00de2281efd61fa747d32c78631d634c119f42
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:55:04 +0700
+
+    docs: apply black-box bug_report, AI Audit Report cleanup, full name Lê Chí Hoàng Long, and fr12-bug-api-rbac-200.png
+
+ README.md                    |   4 +-
+ docs/ai_audit_report.md      |  52 +++++++++---------
+ docs/ai_audit_report.pdf     | Bin 469845 -> 456745 bytes
+ docs/bug_report.md           | 127 +++++++++++++++++++++++++------------------
+ docs/bug_report.pdf          | Bin 513292 -> 461049 bytes
+ docs/demo_video_script_vi.md |   2 +-
+ docs/main_report.md          |   4 +-
+ docs/main_report.pdf         | Bin 549541 -> 551684 bytes
+ 8 files changed, 104 insertions(+), 85 deletions(-)
+
+commit ed892947007214e30eaee95413a62e6d294d05b6
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:48:18 +0700
+
+    test: replace generic bug screenshot with specific RBAC API bug capture
+
+ screenshots/bugs/fr12-bug-api-rbac-200.png | Bin 0 -> 3522877 bytes
+ screenshots/bugs/image.png                 | Bin 410408 -> 0 bytes
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+
+commit c56092f08c60e8b179a5de54ef0ad2fb42bf9130
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:42:36 +0700
+
+    docs: update git_commit_log.txt
+
+ git_commit_log.txt | 105 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 105 insertions(+)
+
 commit e6a11028ac9836e659989614a2831f5aad85c9a4
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 22:42:36 +0700
