@@ -8,9 +8,9 @@ Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thố
 
 | Mã lỗi | Chức năng | Test Case | Mức độ | Mô tả ngắn gọn | Ảnh chụp minh họa |
 |---|---|---|---|---|---|
-| **BUG-FR01-01** | FR-01 | `TC11` | Cao (High) | Regex mật khẩu trong `Register.jsx` bắt buộc ký tự khoảng trắng `\s` và từ chối ký tự đặc biệt `!` (`Test1234!`) | [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png) |
-| **BUG-FR01-02** | FR-01 | `TC12` | Cao (High) | Chức năng đăng ký chấp nhận chuỗi không phải định dạng email (`not-an-email-format`, HTTP 200) | [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png) |
-| **BUG-FR01-03** | FR-01 | `TC13` | Nghiêm trọng (Critical) | `POST /api/register` cho phép đăng ký trùng email đã tồn tại (`test@eshop.com`, HTTP 200) | [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png) |
+| **BUG-FR01-01** | FR-01 | `TC11` | Cao (High) | `Register.jsx` (dòng 16) viết nhầm `\s` (khoảng trắng) thay vì ký tự đặc biệt trong regex mật khẩu, khiến mật khẩu hợp lệ `Test1234!` bị từ chối với thông báo `"Mật khẩu quá yếu!..."` | [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png) |
+| **BUG-FR01-02** | FR-01 | `TC12` | Cao (High) | Chấp nhận chuỗi không phải định dạng email (`not-an-email-format`, HTTP `200`), không hiển thị lỗi và chuyển thẳng sang `/login` | [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png) |
+| **BUG-FR01-03** | FR-01 | `TC13` | Nghiêm trọng (Critical) | `POST /api/register` cho phép đăng ký trùng email (`test@eshop.com`, HTTP `200`), không hiển thị lỗi và chuyển thẳng sang `/login` | [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png) |
 | **BUG-FR09-01** | FR-09 | `TC04` | Nghiêm trọng (Critical) | Công thức tính giảm giá theo % dùng `1 - discount_value` thay vì `discount_value / 100` (`SAVE10` làm tổng tiền tăng thành `10,000,000 ₫`) | [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png) |
 | **BUG-FR09-02** | FR-09 | `TC11` | Trung bình (Medium) | Kiểm tra đơn tối thiểu dùng toán tử `>` thay vì `>=`, từ chối đơn đúng mức tối thiểu (`BIGBUY` 500,000 ₫) | [fr09-bug-min-order-boundary-bigbuy-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png) |
 | **BUG-FR09-03** | FR-09 | `TC12` | Trung bình (Medium) | Kiểm tra đơn tối thiểu dùng toán tử `>` thay vì `>=`, từ chối đơn đúng mức tối thiểu (`VIP100` 300,000 ₫) | [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) |
@@ -24,7 +24,7 @@ Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thố
 
 ## Chi Tiết Các Lỗi
 
-### 1. BUG-FR01-01: Regex mật khẩu yêu cầu khoảng trắng và từ chối ký tự đặc biệt (`!`)
+### 1. BUG-FR01-01: `Register.jsx` (dòng 16) viết nhầm `\s` thay vì ký tự đặc biệt khiến `Test1234!` bị từ chối
 - **Chức năng / Test Case:** FR-01 / `TC11`
 - **Mức độ:** Cao (High)
 - **Môi trường:** Web Storefront (`http://localhost:5173/register`), Backend (`http://localhost:3000`)
@@ -32,32 +32,32 @@ Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thố
   1. Truy cập trang `/register`.
   2. Nhập email hợp lệ và họ tên.
   3. Nhập mật khẩu `Test1234!` (đủ 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt `!`).
-  4. Nhấn nút đăng ký.
-- **Kết quả mong đợi:** Mật khẩu `Test1234!` hợp lệ và hệ thống cho phép đăng ký thành công.
-- **Kết quả thực tế:** Regex trong `Register.jsx` yêu cầu khoảng trắng (`\s`) và từ chối ký tự `!`, báo lỗi trái ngược với hướng dẫn trên giao diện.
+  4. Nhấn nút `Đăng Ký`.
+- **Kết quả mong đợi:** Mật khẩu `Test1234!` đáp ứng yêu cầu mật khẩu mạnh và hệ thống cho phép đăng ký thành công.
+- **Kết quả thực tế:** Do `Register.jsx` (dòng 16) viết nhầm `\s` (ký tự khoảng trắng) thay vì ký tự đặc biệt trong regex kiểm tra mật khẩu mạnh (`flawedStrongPasswordRegex`), mật khẩu hợp lệ có dấu `!` như `Test1234!` bị từ chối với thông báo lỗi `"Mật khẩu quá yếu!..."`.
 - **Ảnh chụp:** [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png)
 
-### 2. BUG-FR01-02: Chấp nhận định dạng email không hợp lệ
+### 2. BUG-FR01-02: Chấp nhận định dạng email không hợp lệ và chuyển thẳng sang `/login`
 - **Chức năng / Test Case:** FR-01 / `TC12`
 - **Mức độ:** Cao (High)
 - **Môi trường:** Web Storefront (`http://localhost:5173/register`), Backend (`POST /api/register`)
 - **Các bước tái hiện:**
   1. Truy cập trang `/register`.
   2. Nhập `not-an-email-format` vào ô Email và mật khẩu hợp lệ.
-  3. Gửi biểu mẫu đăng ký.
-- **Kết quả mong đợi:** Frontend hoặc Backend từ chối định dạng email sai và trả về mã lỗi HTTP 4xx.
-- **Kết quả thực tế:** `Register.jsx` dùng `type="text"` không kiểm tra định dạng email và `POST /api/register` chấp nhận `not-an-email-format` với mã HTTP `200`.
+  3. Nhấn nút `Đăng Ký`.
+- **Kết quả mong đợi:** Frontend hoặc Backend từ chối định dạng email sai, hiển thị thông báo lỗi và trả về mã HTTP 4xx.
+- **Kết quả thực tế:** `Register.jsx` dùng `type="text"` không kiểm tra định dạng email và `POST /api/register` chấp nhận `not-an-email-format` với mã HTTP `200`; hệ thống **không hiển thị bất kỳ thông báo lỗi nào và chuyển thẳng sang `/login`**. Ảnh chụp bên dưới ghi nhận trực tiếp dữ liệu `not-an-email-format` trên form `/register` trước khi bấm `Đăng Ký`.
 - **Ảnh chụp:** [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png)
 
-### 3. BUG-FR01-03: Cho phép đăng ký trùng email đã tồn tại
+### 3. BUG-FR01-03: Cho phép đăng ký trùng email đã tồn tại và chuyển thẳng sang `/login`
 - **Chức năng / Test Case:** FR-01 / `TC13`
 - **Mức độ:** Nghiêm trọng (Critical)
 - **Môi trường:** Web Storefront (`http://localhost:5173/register`), Backend (`POST /api/register`)
 - **Các bước tái hiện:**
   1. Sử dụng email đã tồn tại trong CSDL (`test@eshop.com`).
-  2. Gửi yêu cầu đăng ký mới tại `/register` với email `test@eshop.com`.
+  2. Điền `test@eshop.com` vào form `/register` và nhấn `Đăng Ký`.
 - **Kết quả mong đợi:** Hệ thống từ chối email trùng lặp (HTTP `400`/`409`) và hiển thị thông báo lỗi.
-- **Kết quả thực tế:** `POST /api/register` và bảng `users` thiếu ràng buộc `UNIQUE`/kiểm tra trùng lặp, trả về HTTP `200` và tạo tài khoản trùng.
+- **Kết quả thực tế:** `POST /api/register` và bảng `users` thiếu ràng buộc `UNIQUE`/kiểm tra trùng lặp, trả về HTTP `200`; hệ thống **không hiển thị bất kỳ thông báo lỗi nào và chuyển thẳng sang `/login`**. Ảnh chụp bên dưới ghi nhận trực tiếp `test@eshop.com` trên form `/register` trước khi bấm `Đăng Ký`.
 - **Ảnh chụp:** [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png)
 
 ### 4. BUG-FR09-01: Sai công thức tính giảm giá theo phần trăm (`1 - discount_value`)

@@ -86,6 +86,13 @@ test.describe('FR-01: Account Registration (Data-Driven)', () => {
         return;
       }
 
+      // For TC12 & TC13, capture the filled /register form right before clicking Đăng Ký
+      if (tc.bugScreenshot && tc.expectedOutcome === 'rejected') {
+        const screenshotFullPath = path.resolve(__dirname, '..', tc.bugScreenshot);
+        fs.mkdirSync(path.dirname(screenshotFullPath), { recursive: true });
+        await page.screenshot({ path: screenshotFullPath, fullPage: true });
+      }
+
       // Cases that expect network call or navigation
       const responsePromise = page
         .waitForResponse(
@@ -97,10 +104,10 @@ test.describe('FR-01: Account Registration (Data-Driven)', () => {
       await submitButton.click();
       const response = await responsePromise;
 
-      if (tc.bugScreenshot) {
+      if (tc.bugScreenshot && tc.expectedOutcome !== 'rejected') {
         const screenshotFullPath = path.resolve(__dirname, '..', tc.bugScreenshot);
         fs.mkdirSync(path.dirname(screenshotFullPath), { recursive: true });
-        await page.waitForTimeout(300);
+        await errorBanner.waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});
         await page.screenshot({ path: screenshotFullPath, fullPage: true });
       }
 
