@@ -1,45 +1,68 @@
-# HW04 – AI-Driven Web Test Automation (EShop SUT)
+# HW04 – Kiểm Thử Tự Động Web Với AI (EShop SUT)
 
-## Repository & Links
-- **GitHub Repository:** `<INSERT_PUBLIC_GITHUB_REPO_URL>`
-- **Demo Video (YouTube Unlisted):** `<INSERT_YOUTUBE_UNLISTED_LINK>`
-- **HTML Report:** `playwright-report/index.html`
-
----
-
-## Test Summary Report
-
-| Metric | Value |
-|---|---|
-| **Features Automated** | 3 (FR-01 Account Registration, FR-09 Discount Coupons, FR-12 Access Control) |
-| **Total Test Cases Automated** | 42 (14 per feature) |
-| **Total Test Executions (3 browsers)** | 126 (42 × 3 browsers) |
-| **Passed** | 99 (33 per browser) |
-| **Failed** | 27 (9 per browser — all genuine SUT bugs, 0 script errors) |
-| **Skipped** | 0 |
-| **Browser Runs** | 9 (3 features × 3 browsers: Chromium, Firefox, WebKit) |
-| **Genuine SUT Bugs Found** | 9 failing assertions across 8 distinct defect entries (14 screenshots in `screenshots/bugs/`) |
-| **Demo Video Link** | `<INSERT_YOUTUBE_UNLISTED_LINK>` |
+- **Sinh viên thực hiện:** Long
+- **Mã số sinh viên (MSSV):** `23120294`
+- **Repository GitHub công khai:** `<INSERT_PUBLIC_GITHUB_REPO_URL>`
+- **Video Demo (YouTube Unlisted):** `<INSERT_YOUTUBE_UNLISTED_LINK>`
 
 ---
 
-## Section 15: Self-Assessment Table
+## Lưu Ý Quan Trọng Khi Mở Báo Cáo HTML Playwright
 
-| No. | Criteria | Max Grade | Self-Assessed Grade | Notes |
+> [!IMPORTANT]
+> **Không mở trực tiếp `playwright-report/index.html` bằng đường dẫn `file://`!**
+> Trình duyệt chặn `<script type="module">` theo chính sách CORS khi mở từ `file://`, dẫn đến màn hình đen.
+> Hãy chạy lệnh sau trong thư mục `hw04-automation/` để xem báo cáo đầy đủ:
+> ```bash
+> npx playwright show-report
+> ```
+> Báo cáo hiển thị rõ thông tin định danh ở phần Metadata: **`Run by: 23120294 | Timestamp: <ISO-8601>`**.
+
+---
+
+## Vị Trí Các Tệp Data-Driven & Kiểm Thử (Assertions)
+
+| Chức năng | Dữ liệu kiểm thử (JSON) | Kịch bản kiểm thử (`.spec.ts`) | Số ca | Mẫu Assertion sử dụng (>= 6) |
 |---|---|---|---|---|
-| 1 | Task 1 – Feature A (FR-01: Account Registration) | 25 | 25 | 14 data-driven cases (`fr01-register.json`), 6 assertion patterns, 3 browsers (33 pass / 9 SUT-bug fail) |
-| 1 | Task 1 – Feature B (FR-09: Discount Coupons) | 25 | 25 | 14 data-driven cases (`fr09-coupons.json`), 6 assertion patterns, 3 browsers (33 pass / 9 SUT-bug fail) |
-| 1 | Task 1 – Feature C (FR-12: Access Control) | 25 | 25 | 14 data-driven cases (`fr12-access-control.json`), 6 assertion patterns, 3 browsers (33 pass / 9 SUT-bug fail) |
-| 2 | Task 2 – Demo Video (Vietnamese, >=5 min, whoami/hostname, AI fix) | 15 | 0 | Script ready at `docs/demo_video_script_vi.md`; student must record & upload unlisted YouTube video before submission |
-| 3 | Agent Skills (`hw04-playwright-automation`) | 10 | 10 | Reusable skill at `.agents/skills/hw04-playwright-automation/SKILL.md` |
-| | **Total** | **100** | **85** | *(Update to 100 once Demo Video is recorded and linked)* |
+| **FR-01:** Đăng ký tài khoản | `data/fr01-register.json` | `tests/fr01-register.spec.ts` | 14 | `toBeVisible`, `toContainText`, `toHaveURL`, `toHaveAttribute`, `toHaveValue`, HTTP status/DOM |
+| **FR-09:** Mã giảm giá | `data/fr09-coupons.json` | `tests/fr09-coupons.spec.ts` | 14 | `toBeVisible`/`not.toBeVisible`, `toContainText`, `toHaveValue`, `toBeDisabled`/`toBeEnabled`, `toHaveURL`, HTTP status/regex |
+| **FR-12:** Kiểm soát truy cập | `data/fr12-access-control.json` | `tests/fr12-access-control.spec.ts` | 14 | `toBeVisible`, `toHaveCount`, `toHaveValue`, `toContainText`, `toHaveURL`, `expect.poll`, HTTP status/`localStorage` |
 
 ---
 
-## Deliverables Index
-- [Main Report](docs/main_report.md) ([PDF](docs/main_report.pdf))
-- [AI Audit Report & Critique](docs/ai_audit_report.md) ([PDF](docs/ai_audit_report.pdf))
-- [Bug Report](docs/bug_report.md) ([PDF](docs/bug_report.pdf))
-- [Demo Video Script (VI)](docs/demo_video_script_vi.md)
-- [Reusable Agent Skill](.agents/skills/hw04-playwright-automation/SKILL.md)
-- [Git Commit Log](git_commit_log.txt)
+## Báo Cáo Tổng Hợp Kết Quả Kiểm Thử (Test Summary Report)
+
+| Chỉ số | Giá trị |
+|---|---|
+| **Số chức năng tự động hóa** | 3 (FR-01 Đăng ký tài khoản, FR-09 Mã giảm giá, FR-12 Kiểm soát truy cập) |
+| **Tổng số test case tự động hóa** | 42 (14 ca / chức năng) |
+| **Tổng số lượt thực thi (3 trình duyệt)** | 126 (42 ca × 3 trình duyệt: Chromium, Firefox, WebKit) |
+| **Số lượt Pass** | 99 (33 / trình duyệt) |
+| **Số lượt Fail** | 27 (9 / trình duyệt — 100% là lỗi thực sự của SUT, 0 lỗi script, 0 flaky) |
+| **Số lượt Skipped** | 0 |
+| **Số lượt chạy trình duyệt (Browser Runs)** | 9 (3 chức năng × 3 trình duyệt) |
+| **Số lỗi SUT phát hiện** | 9 ca fail nhất quán thuộc 8 nhóm lỗi (14 ảnh chụp trong `screenshots/bugs/`) |
+| **Link Video Demo** | `<INSERT_YOUTUBE_UNLISTED_LINK>` |
+
+---
+
+## Bảng Tự Đánh Giá (Mục 15 – Self-Assessment Table)
+
+| STT | Tiêu chí | Điểm tối đa | Điểm tự đánh giá | Ghi chú |
+|---|---|---|---|---|
+| 1 | Task 1 – Chức năng A (FR-01: Đăng ký tài khoản) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
+| 1 | Task 1 – Chức năng B (FR-09: Mã giảm giá) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
+| 1 | Task 1 – Chức năng C (FR-12: Kiểm soát truy cập) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
+| 2 | Task 2 – Video Demo (Tiếng Việt, >=5 phút, `whoami`/`hostname`, 1+ AI fix) | 15 | 0 | Kịch bản sẵn sàng tại `docs/demo_video_script_vi.md`; sinh viên tự quay & gắn link trước khi nộp |
+| 3 | Agent Skills (`hw04-playwright-automation`) | 10 | 10 | Skill tái sử dụng tại `.agents/skills/hw04-playwright-automation/SKILL.md` |
+| | **Tổng cộng** | **100** | **85** | *(Cập nhật thành 100 sau khi quay và gắn link Video Demo)* |
+
+---
+
+## Danh Mục Tài Liệu Nộp Bài
+- [Báo cáo chính (Main Report)](docs/main_report.md) ([PDF](docs/main_report.pdf))
+- [Báo cáo Kiểm toán AI & Phê bình AI (AI Audit Report)](docs/ai_audit_report.md) ([PDF](docs/ai_audit_report.pdf))
+- [Báo cáo Lỗi hệ thống (Bug Report)](docs/bug_report.md) ([PDF](docs/bug_report.pdf))
+- [Kịch bản Video Demo (Tiếng Việt)](docs/demo_video_script_vi.md)
+- [Agent Skill tái sử dụng](.agents/skills/hw04-playwright-automation/SKILL.md)
+- [Lịch sử Git Commit](git_commit_log.txt)

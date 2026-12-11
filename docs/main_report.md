@@ -1,30 +1,32 @@
-# HW04 – AI-Driven Web Test Automation Report
+# HW04 – Báo Cáo Kiểm Thử Tự Động Web Với AI (Automation Testing)
 
-## 1. General Information
-- **Course:** Software Testing (Kiểm thử phần mềm)
-- **Assignment:** HW04 – Automation Testing (AI-First Strategy)
-- **System Under Test (SUT):** EShop (`eshop-sut` — React/Vite Web Frontend, React/Vite Admin Frontend, Node.js/Express Backend with SQLite)
-- **Automation Framework:** Playwright (TypeScript) across Chromium, Firefox, and WebKit
-- **Report Attribution:** Configured in `playwright.config.ts` (`Run by: STUDENT_ID | Timestamp: <ISO-8601>`)
+## 1. Thông Tin Chung
+- **Môn học:** Kiểm thử phần mềm (CS423 / CSC13003 – FIT@HCMUS)
+- **Bài tập:** HW04 – Automation Testing (Chiến lược AI-First kết hợp Human Review)
+- **Sinh viên thực hiện:** Long
+- **MSSV:** `23120294`
+- **Hệ thống được kiểm thử (SUT):** EShop (`eshop-sut` — Web Storefront React/Vite cổng `5173`, Web Admin React/Vite cổng `5174`, Backend Node.js/Express + SQLite cổng `3000`)
+- **Công cụ tự động hóa:** Playwright v1.61.1 (TypeScript) trên 3 trình duyệt: Chromium, Firefox, WebKit
+- **Định danh báo cáo HTML:** Cấu hình trong `playwright.config.ts` hiển thị `Run by: 23120294 | Timestamp: <ISO-8601>`
 
 ---
 
-## 2. Feature Selection Rationale
-Per HW04 requirements, three web features were selected—one each from Pools A, B, and C (excluding Pool D mobile):
+## 2. Cơ Sở Lựa Chọn Chức Năng (Feature Selection Rationale)
+Theo yêu cầu của bài tập HW04, bộ kiểm thử tập trung vào 3 chức năng web thuộc 3 nhóm (Pool A, Pool B, Pool C; không dùng Pool D mobile):
 
-| Pool | Feature ID | Feature Name | Rationale for Automation |
+| Pool | Mã chức năng | Tên chức năng | Lý do lựa chọn tự động hóa |
 |---|---|---|---|
-| **Pool A** (Auth, Categories & Products) | **FR-01** | Account Registration | High-risk onboarding flow involving input validation (email format, password strength, confirmation match), duplicate email handling, and user persistence. |
-| **Pool B** (Shopping Cart & Checkout) | **FR-09** | Discount Coupons | Core e-commerce pricing logic involving valid/expired/min-order/usage-limit/invalid coupons and accurate discount calculation in cart/checkout. |
-| **Pool C** (Web Admin) | **FR-12** | Access Control | Critical security boundary enforcing unauthenticated redirects, role-based access control (blocking regular users from admin UI/API), and admin session/token handling. |
+| **Pool A** (Xác thực, Danh mục & Sản phẩm) | **FR-01** | Đăng ký tài khoản (Account Registration) | Luồng khởi tạo tài khoản có nhiều ràng buộc đầu vào (định dạng email, độ mạnh mật khẩu, khớp mật khẩu xác nhận, kiểm tra email trùng lặp) và tương tác trực tiếp với CSDL người dùng. |
+| **Pool B** (Giỏ hàng & Thanh toán) | **FR-09** | Mã giảm giá (Discount Coupons) | Nghiệp vụ tính giá cốt lõi trong thương mại điện tử: áp dụng mã hợp lệ, mã hết hạn, giá trị đơn tối thiểu, giới hạn lượt dùng mỗi người dùng và công thức tính giảm giá theo phần trăm/số tiền cố định. |
+| **Pool C** (Quản trị Web Admin) | **FR-12** | Kiểm soát truy cập (Access Control) | Ranh giới bảo mật quan trọng: kiểm tra chuyển hướng khi chưa đăng nhập, ngăn tài khoản người dùng thường truy cập giao diện/API quản trị, và xác thực phiên/token của Admin. |
 
-*(Note: If HW02 was completed with a different feature set, these three features are self-declared from Pools A–C for HW04 web automation.)*
+*(Lưu ý: Do phân chia trong nhóm theo yêu cầu môn học, ba chức năng trên được tự khai báo và thực hiện cho HW04 từ các Pool A–C.)*
 
 ---
 
-## 3. Automation Architecture & Data-Driven Design
+## 3. Kiến Trúc Tự Động Hóa & Thiết Kế Data-Driven
 
-### 3.1 Project Structure
+### 3.1 Cấu trúc thư mục dự án
 ```text
 hw04-automation/
 ├── .agents/skills/hw04-playwright-automation/SKILL.md
@@ -48,52 +50,53 @@ hw04-automation/
 └── README.md
 ```
 
-### 3.2 Key Design Principles
-1. **Externalized Test Data:** Every spec loads its test cases from a dedicated JSON file under `data/` (`fr01-register.json`, `fr09-coupons.json`, `fr12-access-control.json`) with no hardcoded inline test case arrays in `.spec.ts`.
-2. **Multi-Browser Matrix:** `playwright.config.ts` defines 3 browser projects (`chromium`, `firefox`, `webkit`), yielding 9+ browser-feature runs per full execution.
-3. **Distinct Assertion Patterns:** Each spec combines at least 3 distinct Playwright assertion patterns (`toBeVisible`, `toHaveURL`, `toContainText` / `toHaveText`, `toHaveValue`, `toHaveCount`, `toBeDisabled`, and API/storage checks).
-4. **Traceable HTML Reporting:** The Playwright HTML reporter displays `Run by: <STUDENT_ID> | Timestamp: <ISO-8601>` in the report metadata/title.
+### 3.2 Các nguyên tắc thiết kế chính
+1. **Tách biệt dữ liệu kiểm thử (Data-Driven):** Toàn bộ 42 test case (14 ca/chức năng) được lưu trong các tệp JSON riêng biệt (`data/fr01-register.json`, `data/fr09-coupons.json`, `data/fr12-access-control.json`). Tuyệt đối không hardcode mảng dữ liệu kiểm thử trong các tệp `.spec.ts`.
+2. **Đa dạng mẫu kiểm tra (Assertion Patterns >= 6 mỗi chức năng):**
+   - **FR-01 (`fr01-register.spec.ts`):** `toBeVisible()`, `toContainText()`, `toHaveURL()`, `toHaveAttribute()`, `toHaveValue()`, cùng kiểm tra API/DOM (`toBe()`, `toBeGreaterThanOrEqual()`, `not.toBeNull()`).
+   - **FR-09 (`fr09-coupons.spec.ts`):** `toBeVisible()`/`not.toBeVisible()`, `toContainText()`, `toHaveValue()`, `toBeDisabled()`/`toBeEnabled()`, `toHaveURL()`, và kiểm tra HTTP status / regex (`toBe()`, `toMatch()`).
+   - **FR-12 (`fr12-access-control.spec.ts`):** `toBeVisible()`, `toHaveCount()`, `toHaveValue()`, `toContainText()`, `toHaveURL()`, `expect.poll()` cho hộp thoại `alert()`, cùng kiểm tra HTTP status và `localStorage` (`toBe()`, `toBeNull()`, `toBeTruthy()`).
+3. **Thực thi đa trình duyệt (Multi-Browser Matrix):** `playwright.config.ts` cấu hình 3 project: `chromium`, `firefox`, `webkit` (tổng cộng 9 lượt chạy feature × browser).
+4. **Cấu hình mạng & proxy cho Firefox:** Đã cấu hình `NO_PROXY=localhost,127.0.0.1` và `firefoxUserPrefs` (`network.security.ports.banned.override: '3000,5173,5174'`, `network.proxy.type: 0`) để Firefox truy cập ổn định vào các cổng local của SUT.
 
 ---
 
-## 4. Test Execution Summary (Multi-Browser)
+## 4. Kết Quả Thực Thi Đa Trình Duyệt (126 Lượt Chạy)
 
-| Feature | Test Cases | Chromium (Pass/Fail) | Firefox (Pass/Fail) | WebKit (Pass/Fail) | Total Browser Runs |
+| Chức năng | Số Test Case | Chromium (Pass / Fail) | Firefox (Pass / Fail) | WebKit (Pass / Fail) | Tổng số lượt chạy |
 |---|---|---|---|---|---|
-| FR-01: Account Registration | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 |
-| FR-09: Discount Coupons | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 |
-| FR-12: Access Control | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 |
-| **Total** | **42** | **33 / 9** | **33 / 9** | **33 / 9** | **9 (126 executions)** |
+| **FR-01:** Đăng ký tài khoản (`fr01-register.spec.ts`) | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 browser runs (42 ca) |
+| **FR-09:** Mã giảm giá (`fr09-coupons.spec.ts`) | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 browser runs (42 ca) |
+| **FR-12:** Kiểm soát truy cập (`fr12-access-control.spec.ts`) | 14 | 11 / 3 | 11 / 3 | 11 / 3 | 3 browser runs (42 ca) |
+| **Tổng cộng** | **42** | **33 / 9** | **33 / 9** | **33 / 9** | **9 browser runs (126 lượt chạy)** |
 
-*(All 27 failures across the 3 browsers correspond 100% consistently to the 9 genuine SUT-bug test assertions — 3 per feature — with 0 script errors and 0 flaky tests.)*
-
----
-
-## 5. Human Review & Gap Analysis of AI-Generated Scripts
-
-### 5.1 Methodology
-Following the AI-first + human-review discipline, AI-generated drafts were never accepted as-is. Each spec was inspected against actual SUT DOM attributes (`eshop-sut/frontend-web`, `eshop-sut/frontend-admin`), backend API responses (`eshop-sut/backend`), and cross-browser execution logs.
-
-### 5.2 Issues Found & Fixed During Human Review
-- **FR-01 (Account Registration):**
-  1. *Strict-mode locator collision (`TC03`):* `getByRole('link', { name: 'Đăng nhập' })` matched 2 elements (header navbar + main content). Scoped to `page.getByRole('main').getByRole('link', { name: 'Đăng nhập' })`.
-  2. *Missing `htmlFor` / `id` attributes:* `Register.jsx` labels lacked `htmlFor` and inputs lacked `id`/`name`, causing `getByLabel()` to fail. Replaced with `form div:has(> label:text-is("...")) input`.
-  3. *Multi-browser email collision:* Added dynamic per-browser email generation using `emailPrefix` from `fr01-register.json` so Chromium, Firefox, and WebKit runs do not collide.
-- **FR-09 (Discount Coupons):**
-  1. *Incorrect API status assumption & SPA state loss (`TC14`):* AI assumed `/api/register` returns HTTP `201`, whereas `server.js` returns `200`. Fixed `expect(regRes.status()).toBe(200)` and navigated via `"Quay lại trang chủ"` (SPA) so `AuthContext` retains `user` without racing `/api/users/me`.
-  2. *Flaky fixed wait:* Replaced `page.waitForTimeout(200)` before bug screenshots with deterministic `await expect(successBox.or(errorMsg)).toBeVisible()`.
-  3. *Cross-browser locale currency formatting:* Used `[.,]` thousand-separator regex patterns (e.g., `950[.,]000`) for `toLocaleString()` compatibility across Chromium, Firefox, and WebKit.
-- **FR-12 (Access Control):**
-  1. *Wrong input type & button label (`TC-FR12-11`):* AI assumed `input[type="email"]` and `"Đăng nhập"` on storefront `/login`. Inspecting `eshop-sut/frontend-web/src/pages/Login.jsx` revealed both inputs use `type="text"` (`Username` / `Mật khẩu`) and the submit button is `"Sign In"`. Updated `web_user_login` accordingly.
-  2. *Shared admin lockout hazard (`TC-FR12-05`):* AI used `admin@eshop.com` for negative login tests, which triggers `server.js` lockout (`login_attempts += 2`, locked at `>= 3`) and breaks subsequent tests. Switched negative login case to `nonexistent_admin@eshop.com`.
-
-### 5.3 Why the AI Missed These Issues & Lessons Learned
-1. **Prompt & Context Scope:** Without inspecting the exact React JSX and Express route handlers first, AI models default to generic selectors (`input[name="email"]`, `.btn-primary`) and assumed error strings.
-2. **State & Isolation Blind Spots:** AI-generated tests often reuse static test data across runs, causing collisions on unique constraints (e.g., category names) or lockout counters.
-3. **Cross-Browser Timing:** Arbitrary `waitForTimeout` calls or assumptions about native HTML5 form validation behave differently across Chromium, Firefox, and WebKit.
+- **Tổng kết:** **99 Pass / 27 Fail / 0 Skipped**.
+- Toàn bộ **27 ca Fail** (9 ca trên mỗi trình duyệt, đồng nhất 100% giữa Chromium, Firefox và WebKit) đều là **lỗi thực sự của SUT (Genuine SUT Bugs)**, không có lỗi script hay test chập chờn (flaky).
 
 ---
 
-## 6. Genuine SUT Defects & Unautomated Cases
-- See [bug_report.md](file:///Users/macbookpro/Documents/Nam_4/2_HK1/1_KiemThu/Homework/HW07/hw04-automation/docs/bug_report.md) for all genuine defects discovered during automated execution (3 in FR-01, 3 in FR-09, 3 in FR-12 — with 14 screenshots saved in `screenshots/bugs/` and 1 API-only RBAC defect verified via HTTP response).
-- **Unautomated Cases:** None — all 42 planned test cases (14 per feature) were automated end-to-end across all 3 browsers.
+## 5. Đánh Giá Của Con Người & Phân Tích Lỗ Hổng AI (Human Review & Gap Analysis)
+
+### 5.1 Các lỗi trong script do AI sinh ra và cách con người sửa
+1. **FR-01 (`fr01-register.spec.ts`):**
+   - *Lỗi Strict-Mode locator (`TC03`):* AI dùng `getByRole('link', { name: 'Đăng nhập' })`, bị trùng 2 phần tử ở thanh điều hướng `<header>` và phần `<main>`. Đã sửa bằng cách giới hạn phạm vi: `page.getByRole('main').getByRole('link', { name: 'Đăng nhập' })`.
+   - *Thiếu thuộc tính `htmlFor` / `id`:* AI giả định có thể dùng `getByLabel()`, nhưng mã nguồn `Register.jsx` không gắn `htmlFor` cho `<label>` và thiếu `id`/`name` cho `<input>`. Đã sửa sang selector bền vững `form div:has(> label:text-is("...")) input`.
+   - *Xung đột email khi chạy đa trình duyệt:* AI dùng email tĩnh khiến lượt chạy ở trình duyệt sau bị trùng dữ liệu. Đã bổ sung cơ chế sinh email động theo trình duyệt dựa trên `emailPrefix` trong `fr01-register.json`.
+2. **FR-09 (`fr09-coupons.spec.ts`):**
+   - *Sai mã HTTP & mất trạng thái `AuthContext` (`TC14`):* AI giả định `/api/register` trả về `201` (thực tế `server.js` trả `200`) và dùng `page.goto('/')` làm race condition mất phiên đăng nhập. Đã sửa thành `expect(regRes.status()).toBe(200)` và điều hướng SPA qua nút `"Quay lại trang chủ"`.
+   - *Chờ cứng dễ lỗi (Flaky Wait):* AI dùng `page.waitForTimeout(200)` trước khi chụp ảnh lỗi. Đã thay bằng chờ xác định `await expect(successBox.or(errorMsg)).toBeVisible()`.
+   - *Khác biệt định dạng tiền tệ giữa trình duyệt:* `toLocaleString()` hiển thị dấu `.` hoặc `,` tùy engine. Đã sửa regex dùng `[.,]` (ví dụ `950[.,]000`).
+3. **FR-12 (`fr12-access-control.spec.ts`):**
+   - *Sai loại input & nhãn nút bấm (`TC-FR12-11`):* AI suy đoán trang `/login` dùng `input[type="email"]` và nút `"Đăng nhập"`, gây timeout. Khi đọc `eshop-sut/frontend-web/src/pages/Login.jsx`, thực tế cả 2 ô đều có `type="text"` (`Username` / `Mật khẩu`) và nút bấm là `"Sign In"`. Đã sửa lại hàm `web_user_login` theo đúng DOM thực tế.
+   - *Khóa nhầm tài khoản Admin dùng chung (`TC-FR12-05`):* AI dùng `admin@eshop.com` cho test đăng nhập sai mật khẩu, kích hoạt cơ chế khóa tài khoản của `server.js` (`login_attempts += 2`, khóa từ `>= 3`) làm hỏng các test sau. Đã đổi sang `nonexistent_admin@eshop.com`.
+
+### 5.2 Vì sao AI bỏ sót các vấn đề trên?
+- **Thiếu ngữ cảnh mã nguồn thực tế:** Khi không đọc trước JSX và route Express, mô hình AI thường suy đoán selector và mã HTTP theo thói quen phổ biến thay vì cấu trúc thực của `eshop-sut`.
+- **Điểm mù về trạng thái dùng chung (Stateful Dependencies):** AI thường coi mỗi test case độc lập hoàn toàn, bỏ qua tác động dây chuyền của bộ đếm khóa tài khoản hoặc dữ liệu trùng lặp trong SQLite khi chạy lặp lại qua 3 trình duyệt.
+- **Giả định trình duyệt đơn:** Các khác biệt về định dạng số `toLocaleString()`, proxy/cổng bị chặn trên Firefox và validation HTML5 thường chỉ lộ ra khi chạy thực tế trên cả 3 engine.
+
+---
+
+## 6. Lỗi Thực Tế Phát Hiện & Các Ca Không Tự Động Hóa
+- Toàn bộ lỗi thực tế của SUT được ghi nhận chi tiết kèm ảnh chụp màn hình trong [bug_report.md](file:///Users/macbookpro/Documents/Nam_4/2_HK1/1_KiemThu/Homework/HW07/hw04-automation/docs/bug_report.md).
+- **Các test case không tự động hóa:** Không có — 42/42 test case đã được tự động hóa hoàn chỉnh và chạy thành công trên cả 3 trình duyệt.

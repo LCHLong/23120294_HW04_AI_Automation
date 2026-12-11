@@ -1,117 +1,117 @@
-# HW04 – Bug Report (EShop SUT)
+# HW04 – Báo Cáo Lỗi Hệ Thống (Bug Report – EShop SUT)
 
-This document records genuine System Under Test (SUT) defects uncovered during automated Playwright testing across **FR-01 (Account Registration)**, **FR-09 (Discount Coupons)**, and **FR-12 (Access Control)**.
-
----
-
-## Summary (8 Genuine SUT Defects)
-
-| Bug ID | Feature | Severity | Summary | Screenshot |
-|---|---|---|---|---|
-| **BUG-FR01-01** | FR-01 | High | Password regex in `Register.jsx` requires whitespace `\s` and rejects `!` (`Test1234!`) | [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png) |
-| **BUG-FR01-02** | FR-01 | High | Registration accepts invalid email format (`not-an-email-format`, HTTP 200) | [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png) |
-| **BUG-FR01-03** | FR-01 | Critical | `POST /api/register` allows duplicate email registration (`test@eshop.com`, HTTP 200) | [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png) |
-| **BUG-FR09-01** | FR-09 | Critical | Percentage coupon formula uses `1 - discount_value` instead of `discount_value / 100` (`SAVE10` inflates total to `10,000,000 ₫`) | [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png) |
-| **BUG-FR09-02** | FR-09 | Medium | Minimum order check uses `>` instead of `>=`, rejecting exact-minimum orders (`BIGBUY` 500,000 ₫) | [fr09-bug-min-order-boundary-bigbuy-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png) |
-| **BUG-FR09-03** | FR-09 | Medium | Minimum order check uses `>` instead of `>=`, rejecting exact-minimum orders (`VIP100` 300,000 ₫) | [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) |
-| **BUG-FR12-01** | FR-12 | Critical | `GET /api/admin/users` (and `/api/admin/*`) returns HTTP 200 to a regular user JWT instead of 403 Forbidden | *(API response verified via Playwright)* |
-| **BUG-FR12-02** | FR-12 | Critical | Admin UI loads full `EShop Admin` dashboard when a regular user JWT is stored in `localStorage.adminToken` | [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png) |
-| **BUG-FR12-03** | FR-12 | High | Unauthenticated visit to `/profile` renders the Profile page instead of redirecting to `/login` | [fr12-bug-unauth-profile.png](../screenshots/bugs/fr12-bug-unauth-profile.png) |
-
-*(Note: `BUG-FR09-02` and `BUG-FR09-03` share the same root cause `>` vs `>=` in `POST /api/apply-coupon`, verified on two distinct coupons `BIGBUY` and `VIP100`.)*
+Tài liệu này tổng hợp toàn bộ các lỗi thực sự của Hệ thống được kiểm thử (**EShop SUT**) được phát hiện trong quá trình chạy bộ kiểm thử tự động Playwright trên cả 3 trình duyệt (Chromium, Firefox, WebKit) cho 3 chức năng: **FR-01 (Đăng ký tài khoản)**, **FR-09 (Mã giảm giá)** và **FR-12 (Kiểm soát truy cập)**.
 
 ---
 
-## Detailed Bug Entries
+## Bảng Tổng Hợp Lỗi Phát Hiện (8 Nhóm Lỗi / 9 Ca Kiểm Thử Fail Nhất Quán Trên 3 Trình Duyệt)
 
-### BUG-FR01-01: Password regex requires whitespace and rejects special characters (`!`)
-- **Feature / Test Case:** FR-01 / `TC11`
-- **Severity:** High
-- **Environment:** Web Storefront (`http://localhost:5173/register`), Backend (`http://localhost:3000`)
-- **Steps to Reproduce:**
-  1. Navigate to `/register`.
-  2. Fill in a valid unique email and name.
-  3. Enter password `Test1234!` (8+ chars, uppercase, lowercase, digit, special char `!`).
-  4. Submit the registration form.
-- **Expected Result:** Password `Test1234!` is accepted and registration succeeds.
-- **Actual Result:** `Register.jsx` regex requires whitespace (`\s`) and rejects `!`, failing validation contrary to the UI password requirement.
-- **Screenshot:** [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png)
+| Mã lỗi | Chức năng | Test Case | Mức độ | Mô tả ngắn gọn | Ảnh chụp minh họa |
+|---|---|---|---|---|---|
+| **BUG-FR01-01** | FR-01 | `TC11` | Cao (High) | Regex mật khẩu trong `Register.jsx` bắt buộc ký tự khoảng trắng `\s` và từ chối ký tự đặc biệt `!` (`Test1234!`) | [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png) |
+| **BUG-FR01-02** | FR-01 | `TC12` | Cao (High) | Chức năng đăng ký chấp nhận chuỗi không phải định dạng email (`not-an-email-format`, HTTP 200) | [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png) |
+| **BUG-FR01-03** | FR-01 | `TC13` | Nghiêm trọng (Critical) | `POST /api/register` cho phép đăng ký trùng email đã tồn tại (`test@eshop.com`, HTTP 200) | [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png) |
+| **BUG-FR09-01** | FR-09 | `TC04` | Nghiêm trọng (Critical) | Công thức tính giảm giá theo % dùng `1 - discount_value` thay vì `discount_value / 100` (`SAVE10` làm tổng tiền tăng thành `10,000,000 ₫`) | [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png) |
+| **BUG-FR09-02** | FR-09 | `TC11` | Trung bình (Medium) | Kiểm tra đơn tối thiểu dùng toán tử `>` thay vì `>=`, từ chối đơn đúng mức tối thiểu (`BIGBUY` 500,000 ₫) | [fr09-bug-min-order-boundary-bigbuy-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png) |
+| **BUG-FR09-03** | FR-09 | `TC12` | Trung bình (Medium) | Kiểm tra đơn tối thiểu dùng toán tử `>` thay vì `>=`, từ chối đơn đúng mức tối thiểu (`VIP100` 300,000 ₫) | [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) |
+| **BUG-FR12-01** | FR-12 | `TC-FR12-12` | Nghiêm trọng (Critical) | API `GET /api/admin/users` (và `/api/admin/*`) trả về HTTP `200` cho JWT của người dùng thường thay vì `403 Forbidden` | *(Xác minh trực tiếp qua API response trong Playwright)* |
+| **BUG-FR12-02** | FR-12 | `TC-FR12-13` | Nghiêm trọng (Critical) | Giao diện Admin cho phép tải toàn bộ bảng điều khiển `EShop Admin` khi gắn JWT người dùng thường vào `localStorage.adminToken` | [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png) |
+| **BUG-FR12-03** | FR-12 | `TC-FR12-14` | Cao (High) | Truy cập `/profile` khi chưa đăng nhập vẫn hiển thị trang Profile thay vì chuyển hướng về `/login` | [fr12-bug-unauth-profile.png](../screenshots/bugs/fr12-bug-unauth-profile.png) |
 
-### BUG-FR01-02: Invalid email format accepted without validation
-- **Feature / Test Case:** FR-01 / `TC12`
-- **Severity:** High
-- **Environment:** Web Storefront (`http://localhost:5173/register`), Backend (`POST /api/register`)
-- **Steps to Reproduce:**
-  1. Navigate to `/register`.
-  2. Enter `not-an-email-format` in the email field and a valid password.
-  3. Submit the form.
-- **Expected Result:** Client or server rejects the invalid email format with a validation error (HTTP 4xx).
-- **Actual Result:** `Register.jsx` uses `type="text"` without email format validation, and `POST /api/register` accepts `not-an-email-format` with HTTP 200.
-- **Screenshot:** [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png)
+*(Lưu ý: `BUG-FR09-01`, `BUG-FR09-02` và `BUG-FR09-03` có đầy đủ ảnh chụp trên cả 3 trình duyệt Chromium, Firefox, WebKit trong thư mục `screenshots/bugs/` — tổng cộng 14 tệp ảnh.)*
 
-### BUG-FR01-03: Duplicate email registration allowed
-- **Feature / Test Case:** FR-01 / `TC13`
-- **Severity:** Critical
-- **Environment:** Web Storefront (`http://localhost:5173/register`), Backend (`POST /api/register`)
-- **Steps to Reproduce:**
-  1. Register or use an existing email (`test@eshop.com`).
-  2. Submit `/register` again with `test@eshop.com`.
-- **Expected Result:** Server rejects duplicate email registration with HTTP 400/409 and UI displays an error.
-- **Actual Result:** `POST /api/register` and the `users` table lack a `UNIQUE` / duplicate check, returning HTTP 200 and creating a duplicate account.
-- **Screenshot:** [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png)
+---
 
-### BUG-FR09-01: Percentage coupon formula miscalculates discount (`1 - discount_value`)
-- **Feature / Test Case:** FR-09 / `TC04`
-- **Severity:** Critical
-- **Environment:** Web Storefront (`http://localhost:5173/cart` or `/checkout`), Backend (`POST /api/apply-coupon`)
-- **Steps to Reproduce:**
-  1. Add items totaling `1,000,000 ₫` to the cart.
-  2. Apply percentage coupon `SAVE10` (`10%` off).
-- **Expected Result:** Discount is `100,000 ₫` and final total is `900,000 ₫`.
-- **Actual Result:** `server.js` computes `total_amount * (1 - coupon.discount_value)` instead of `discount_value / 100`, resulting in `-9,000,000 ₫` savings and a `10,000,000 ₫` final total.
-- **Screenshot:** [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png)
+## Chi Tiết Các Lỗi
 
-### BUG-FR09-02 & BUG-FR09-03: Minimum order boundary uses `>` instead of `>=`
-- **Feature / Test Case:** FR-09 / `TC11` (`BIGBUY`), `TC12` (`VIP100`)
-- **Severity:** Medium
-- **Environment:** Web Storefront, Backend (`POST /api/apply-coupon`)
-- **Steps to Reproduce:**
-  1. Build a cart with subtotal exactly equal to `500,000 ₫` and apply `BIGBUY` (min order `500,000 ₫`).
-  2. Build a cart with subtotal exactly equal to `300,000 ₫` and apply `VIP100` (min order `300,000 ₫`).
-- **Expected Result:** Orders matching the exact minimum order amount are eligible for the coupon.
-- **Actual Result:** `POST /api/apply-coupon` checks `total_amount > coupon.min_order_amount` instead of `>=`, rejecting both exact-minimum orders.
-- **Screenshots:**
-  - [fr09-bug-min-order-boundary-bigbuy-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png)
-  - [fr09-bug-min-order-boundary-vip100-chromium.png](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png)
+### 1. BUG-FR01-01: Regex mật khẩu yêu cầu khoảng trắng và từ chối ký tự đặc biệt (`!`)
+- **Chức năng / Test Case:** FR-01 / `TC11`
+- **Mức độ:** Cao (High)
+- **Môi trường:** Web Storefront (`http://localhost:5173/register`), Backend (`http://localhost:3000`)
+- **Các bước tái hiện:**
+  1. Truy cập trang `/register`.
+  2. Nhập email hợp lệ và họ tên.
+  3. Nhập mật khẩu `Test1234!` (đủ 8 ký tự, gồm chữ hoa, chữ thường, số và ký tự đặc biệt `!`).
+  4. Nhấn nút đăng ký.
+- **Kết quả mong đợi:** Mật khẩu `Test1234!` hợp lệ và hệ thống cho phép đăng ký thành công.
+- **Kết quả thực tế:** Regex trong `Register.jsx` yêu cầu khoảng trắng (`\s`) và từ chối ký tự `!`, báo lỗi trái ngược với hướng dẫn trên giao diện.
+- **Ảnh chụp:** [fr01-bug-password-regex.png](../screenshots/bugs/fr01-bug-password-regex.png)
 
-### BUG-FR12-01: Admin API endpoints lack role check (`req.user.role === 'admin'`)
-- **Feature / Test Case:** FR-12 / `TC-FR12-12`
-- **Severity:** Critical
-- **Environment:** Backend (`GET /api/admin/users`)
-- **Steps to Reproduce:**
-  1. Authenticate as a regular customer (`role: 'user'`) and obtain a valid JWT.
-  2. Send `GET /api/admin/users` with `Authorization: Bearer <user_jwt>`.
-- **Expected Result:** Server returns HTTP `403 Forbidden`.
-- **Actual Result:** `server.js` only runs `authenticateToken` without verifying `req.user.role === 'admin'`, returning HTTP `200` with all user records.
+### 2. BUG-FR01-02: Chấp nhận định dạng email không hợp lệ
+- **Chức năng / Test Case:** FR-01 / `TC12`
+- **Mức độ:** Cao (High)
+- **Môi trường:** Web Storefront (`http://localhost:5173/register`), Backend (`POST /api/register`)
+- **Các bước tái hiện:**
+  1. Truy cập trang `/register`.
+  2. Nhập `not-an-email-format` vào ô Email và mật khẩu hợp lệ.
+  3. Gửi biểu mẫu đăng ký.
+- **Kết quả mong đợi:** Frontend hoặc Backend từ chối định dạng email sai và trả về mã lỗi HTTP 4xx.
+- **Kết quả thực tế:** `Register.jsx` dùng `type="text"` không kiểm tra định dạng email và `POST /api/register` chấp nhận `not-an-email-format` với mã HTTP `200`.
+- **Ảnh chụp:** [fr01-bug-invalid-email.png](../screenshots/bugs/fr01-bug-invalid-email.png)
 
-### BUG-FR12-02: Admin UI renders dashboard for regular user token
-- **Feature / Test Case:** FR-12 / `TC-FR12-13`
-- **Severity:** Critical
-- **Environment:** Web Admin (`http://localhost:5174`)
-- **Steps to Reproduce:**
-  1. Inject a regular customer JWT into `localStorage.adminToken` on `http://localhost:5174`.
-  2. Navigate to the Admin dashboard.
-- **Expected Result:** Access is denied and the user is redirected to Admin login.
-- **Actual Result:** The full `EShop Admin` dashboard renders without role verification.
-- **Screenshot:** [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png)
+### 3. BUG-FR01-03: Cho phép đăng ký trùng email đã tồn tại
+- **Chức năng / Test Case:** FR-01 / `TC13`
+- **Mức độ:** Nghiêm trọng (Critical)
+- **Môi trường:** Web Storefront (`http://localhost:5173/register`), Backend (`POST /api/register`)
+- **Các bước tái hiện:**
+  1. Sử dụng email đã tồn tại trong CSDL (`test@eshop.com`).
+  2. Gửi yêu cầu đăng ký mới tại `/register` với email `test@eshop.com`.
+- **Kết quả mong đợi:** Hệ thống từ chối email trùng lặp (HTTP `400`/`409`) và hiển thị thông báo lỗi.
+- **Kết quả thực tế:** `POST /api/register` và bảng `users` thiếu ràng buộc `UNIQUE`/kiểm tra trùng lặp, trả về HTTP `200` và tạo tài khoản trùng.
+- **Ảnh chụp:** [fr01-bug-duplicate-email.png](../screenshots/bugs/fr01-bug-duplicate-email.png)
 
-### BUG-FR12-03: Unauthenticated `/profile` route is not protected
-- **Feature / Test Case:** FR-12 / `TC-FR12-14`
-- **Severity:** High
-- **Environment:** Web Storefront (`http://localhost:5173/profile`)
-- **Steps to Reproduce:**
-  1. Clear `localStorage` / cookies (unauthenticated state).
-  2. Navigate directly to `http://localhost:5173/profile`.
-- **Expected Result:** User is redirected to `/login`.
-- **Actual Result:** The Profile page renders directly without authentication.
-- **Screenshot:** [fr12-bug-unauth-profile.png](../screenshots/bugs/fr12-bug-unauth-profile.png)
+### 4. BUG-FR09-01: Sai công thức tính giảm giá theo phần trăm (`1 - discount_value`)
+- **Chức năng / Test Case:** FR-09 / `TC04`
+- **Mức độ:** Nghiêm trọng (Critical)
+- **Môi trường:** Web Storefront (`http://localhost:5173/cart`), Backend (`POST /api/apply-coupon`)
+- **Các bước tái hiện:**
+  1. Thêm sản phẩm vào giỏ hàng với tổng tiền `1,000,000 ₫`.
+  2. Áp dụng mã giảm giá `SAVE10` (giảm `10%`).
+- **Kết quả mong đợi:** Số tiền giảm là `100,000 ₫` và tổng tiền sau giảm là `900,000 ₫`.
+- **Kết quả thực tế:** `server.js` tính theo công thức `total_amount * (1 - coupon.discount_value)` thay vì `discount_value / 100`, dẫn tới mức giảm `-9,000,000 ₫` và tổng tiền bị tăng vọt thành `10,000,000 ₫`.
+- **Ảnh chụp:** [fr09-bug-percent-formula-chromium.png](../screenshots/bugs/fr09-bug-percent-formula-chromium.png) | [Firefox](../screenshots/bugs/fr09-bug-percent-formula-firefox.png) | [WebKit](../screenshots/bugs/fr09-bug-percent-formula-webkit.png)
+
+### 5. BUG-FR09-02 & BUG-FR09-03: Kiểm tra giá trị đơn hàng tối thiểu dùng `>` thay vì `>=`
+- **Chức năng / Test Case:** FR-09 / `TC11` (`BIGBUY`), `TC12` (`VIP100`)
+- **Mức độ:** Trung bình (Medium)
+- **Môi trường:** Web Storefront, Backend (`POST /api/apply-coupon`)
+- **Các bước tái hiện:**
+  1. Tạo giỏ hàng có tổng tiền đúng bằng `500,000 ₫` và áp dụng mã `BIGBUY` (điều kiện tối thiểu `500,000 ₫`).
+  2. Tạo giỏ hàng có tổng tiền đúng bằng `300,000 ₫` và áp dụng mã `VIP100` (điều kiện tối thiểu `300,000 ₫`).
+- **Kết quả mong đợi:** Đơn hàng đạt đúng ngưỡng tối thiểu phải được áp dụng mã giảm giá hợp lệ.
+- **Kết quả thực tế:** `POST /api/apply-coupon` so sánh `total_amount > coupon.min_order_amount` thay vì `>=`, nên từ chối cả hai trường hợp biên.
+- **Ảnh chụp:**
+  - `BIGBUY`: [Chromium](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-chromium.png) | [Firefox](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-firefox.png) | [WebKit](../screenshots/bugs/fr09-bug-min-order-boundary-bigbuy-webkit.png)
+  - `VIP100`: [Chromium](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-chromium.png) | [Firefox](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-firefox.png) | [WebKit](../screenshots/bugs/fr09-bug-min-order-boundary-vip100-webkit.png)
+
+### 6. BUG-FR12-01: API quản trị thiếu kiểm tra phân quyền (`req.user.role === 'admin'`)
+- **Chức năng / Test Case:** FR-12 / `TC-FR12-12`
+- **Mức độ:** Nghiêm trọng (Critical)
+- **Môi trường:** Backend (`GET /api/admin/users`)
+- **Các bước tái hiện:**
+  1. Đăng nhập bằng tài khoản khách hàng thường (`role: 'user'`) để lấy JWT hợp lệ.
+  2. Gửi request `GET /api/admin/users` với header `Authorization: Bearer <user_jwt>`.
+- **Kết quả mong đợi:** Server trả về HTTP `403 Forbidden`.
+- **Kết quả thực tế:** `server.js` chỉ gọi middleware `authenticateToken` mà không kiểm tra `req.user.role === 'admin'`, trả về HTTP `200` kèm toàn bộ danh sách người dùng.
+
+### 7. BUG-FR12-02: Giao diện Admin hiển thị bảng điều khiển với token người dùng thường
+- **Chức năng / Test Case:** FR-12 / `TC-FR12-13`
+- **Mức độ:** Nghiêm trọng (Critical)
+- **Môi trường:** Web Admin (`http://localhost:5174`)
+- **Các bước tái hiện:**
+  1. Gán JWT của tài khoản khách hàng thường vào `localStorage.adminToken` tại `http://localhost:5174`.
+  2. Truy cập trang quản trị.
+- **Kết quả mong đợi:** Hệ thống từ chối quyền truy cập và chuyển hướng về trang đăng nhập Admin.
+- **Kết quả thực tế:** Giao diện `EShop Admin` hiển thị đầy đủ dashboard mà không kiểm tra vai trò (role) của token.
+- **Ảnh chụp:** [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png)
+
+### 8. BUG-FR12-03: Đường dẫn `/profile` không bảo vệ khi chưa đăng nhập
+- **Chức năng / Test Case:** FR-12 / `TC-FR12-14`
+- **Mức độ:** Cao (High)
+- **Môi trường:** Web Storefront (`http://localhost:5173/profile`)
+- **Các bước tái hiện:**
+  1. Xóa sạch `localStorage` / cookie (trạng thái chưa đăng nhập).
+  2. Truy cập trực tiếp `http://localhost:5173/profile`.
+- **Kết quả mong đợi:** Người dùng bị chuyển hướng về trang `/login`.
+- **Kết quả thực tế:** Trang Profile vẫn được render trực tiếp dù chưa xác thực.
+- **Ảnh chụp:** [fr12-bug-unauth-profile.png](../screenshots/bugs/fr12-bug-unauth-profile.png)
