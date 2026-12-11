@@ -1,3 +1,108 @@
+commit e6a11028ac9836e659989614a2831f5aad85c9a4
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:42:36 +0700
+
+    docs: remove BUG-FR12-03, update counts (102 pass / 24 fail, 8 bugs), regenerate PDFs
+
+ README.md                                          |   8 +-
+ data/fr12-access-control.json                      |   6 +-
+ docs/ai_audit_report.md                            |   4 +-
+ docs/ai_audit_report.pdf                           | Bin 468493 -> 469845 bytes
+ docs/bug_report.md                                 |  16 +-
+ docs/bug_report.pdf                                | Bin 530163 -> 513292 bytes
+ docs/main_report.md                                |   9 +-
+ docs/main_report.pdf                               | Bin 544434 -> 549541 bytes
+ .../00cb94feb4877bb6bc1508b4be74a0e7927aaa98.webm  | Bin 131154 -> 0 bytes
+ .../013efeda0905835203b8f64c99f15f744bc05eac.md    | 174 --------------------
+ .../08939afa630d06be8468c02042aaadfae30c4fc5.webm  | Bin 0 -> 74415 bytes
+ .../0a68ab9c433a62b3d4429aca5d4a9b14f8ceade3.webm  | Bin 0 -> 99143 bytes
+ .../0ad999023262b2942e466c53cd4960c6d415eaf1.webm  | Bin 100363 -> 0 bytes
+ .../0b98b50e1d70ea779785ec23f2c8f11426ee0f0a.webm  | Bin 0 -> 126501 bytes
+ .../12236167a45665a3d1a5f335e3d0c590408f9bb5.md    | 157 ------------------
+ .../1afb05b520c6deeee09d6f693748e796e34bd6d9.png   | Bin 106122 -> 0 bytes
+ .../1c904de4de690d8f4e9c9da773d92440959f6822.webm  | Bin 48126 -> 0 bytes
+ .../1d16d27245ce11cd26b817aef43460bf4b7768cc.webm  | Bin 105070 -> 0 bytes
+ .../1d7b060ec27aa9c9a34460f274a986c8b2f66693.png   | Bin 29874 -> 0 bytes
+ .../234b4cc268a583b8a6addcffcb681e87dd3a466b.webm  | Bin 0 -> 102942 bytes
+ .../302be858400161c22718626c5685ea5ea89bd561.webm  | Bin 53120 -> 0 bytes
+ .../30671156905690d5f6e87bb6b3f68c31b99416d9.md    | 174 --------------------
+ .../309bee687c6b42b0814a7c38a3a247add5284bc7.md    | 172 ++++++++++++++++++++
+ .../32fe4271c79f6ad070ccac88bf137955a932972a.webm  | Bin 96052 -> 0 bytes
+ ...> 365b05a82c68f9250bec1d36bd40ef9ce2af3133.png} | Bin 57318 -> 57426 bytes
+ .../40760a2772179340c08182b3e90c4fe3506ac05e.webm  | Bin 0 -> 46208 bytes
+ .../4264488fa0b72ed5f20a84ccad2cf5787ea009f5.webm  | Bin 0 -> 80747 bytes
+ .../46c165e07138ffe8cba0c17604dedfbf6cdbf21a.webm  | Bin 61999 -> 0 bytes
+ .../491558c6abb04a3bcbc4c005fd90ab7d403dcda5.md    | 171 ++++++++++++++++++++
+ .../494050c47e77c987d6130dc509e4d64e3286c555.webm  | Bin 0 -> 182828 bytes
+ ...=> 49a053bafa4547eb4152ce69cf6ca4787c5a8784.md} |   2 +-
+ ...=> 4aa43322eca59760dcb9698942a4543287715cd3.md} |   2 +-
+ .../4acf911fd798b8b74d07902270ed9a781e80b3ca.webm  | Bin 94796 -> 0 bytes
+ .../55b9ff57aaca41cbfb1bc4fd969d0bd51987061d.webm  | Bin 84338 -> 0 bytes
+ .../58cbb1159f10e554bb8419e293d79d2bbf2a2036.webm  | Bin 0 -> 111888 bytes
+ .../594ac39f89a37252414012dd4efd37298a37e8b9.webm  | Bin 0 -> 95051 bytes
+ ... 5fade50e206f2e3d6518713490ee0591dc698ef4.webm} | Bin 2155 -> 2155 bytes
+ ...> 6e457a8cfcc6a81bf5b432f5c7d0ca66cb993b1d.png} | Bin 177565 -> 179001 bytes
+ .../743bf9ddc216bce91c7a61d9806aefdbae4f62d3.webm  | Bin 49201 -> 0 bytes
+ .../80eb2ddde0b345c0a869241f978b041eea64c3db.md    | 171 ++++++++++++++++++++
+ .../84592c393a377295f181c0b455dc75e057a34f24.webm  | Bin 51773 -> 0 bytes
+ .../8776333c3a2ef3ca252778343c161d7bf2bf0fe9.webm  | Bin 0 -> 50710 bytes
+ .../8e138380d25a388a7638ca93b0bb4c022f37d0cb.webm  | Bin 52887 -> 0 bytes
+ .../8e5f5a566be0c3f56e20120e9505394243f30654.png   | Bin 21328 -> 0 bytes
+ .../920385a11f96ae0b5b3fcd59fddf1f8b48213f61.webm  | Bin 0 -> 85422 bytes
+ .../923dba13ac3bb7e1953b6ba59b6913e902b8f69c.webm  | Bin 0 -> 45969 bytes
+ .../94ec9f847a83a2e9825d3db44c0114ea3beac56f.md    | 175 ---------------------
+ .../9fe2093984c4a1c37db92c2fcab31116d594c504.webm  | Bin 0 -> 143619 bytes
+ .../a341ef8a363d70caac4d5f1a060dd16b9c3b4e71.webm  | Bin 99863 -> 0 bytes
+ .../a5bacc9a1a057c8039d6058834a9342962e87d35.png   | Bin 18952 -> 0 bytes
+ .../aec03c09c4c096ca343f977e7252e60525c029af.webm  | Bin 38391 -> 0 bytes
+ .../aee0a22082eea0dc1527746b7dc389b39009ce15.md    | 174 --------------------
+ .../b113b9c043d9708e56c936766e5a6f3585441957.png   | Bin 0 -> 48315 bytes
+ .../b138fdd179807c36fc1c064ac56b76882b9b1da8.webm  | Bin 0 -> 55330 bytes
+ .../b2948d1ee3a69830715fd86801e6bf8ec4d75471.webm  | Bin 0 -> 108814 bytes
+ ...=> b654e974ec4f491a0ca279a0e0234787287dfac5.md} |   2 +-
+ .../b66540a75ca219b31bbe5a57df3f6830fb10ede1.webm  | Bin 47706 -> 0 bytes
+ .../b72cd6cf224786d6c92e57cfc12a55ed40207ffe.webm  | Bin 180610 -> 0 bytes
+ .../b824c0e78da8fa3759ddb84d8b8d8ef9396be614.webm  | Bin 0 -> 75009 bytes
+ .../b92e9205244160713ab2ad2544f3accf7281d25f.webm  | Bin 0 -> 77880 bytes
+ .../bd0efb13986b5ffc0400e3a3b9caf803ac66dbc9.webm  | Bin 73648 -> 0 bytes
+ .../bd7930deda84dee1891c33225aed1dcdf3cca697.png   | Bin 37294 -> 0 bytes
+ .../bfbfddbde9189a8a08913cc59efc7ad7333e4a0b.webm  | Bin 0 -> 132719 bytes
+ .../c369a3c178ce159354a48b704e15f9b6bebe35ea.webm  | Bin 92764 -> 0 bytes
+ .../c519e8fd5eb4f008996065743ed2faa8a102b578.png   | Bin 48163 -> 0 bytes
+ .../c9c74df2dca7d4d42f48f10859c16dda73c5e5b6.webm  | Bin 0 -> 51763 bytes
+ .../cb00209179512f4463588fe0ad6948aedd9e44db.webm  | Bin 87387 -> 0 bytes
+ .../cd3073ddda02a86ce117682545a224048042f165.webm  | Bin 77841 -> 0 bytes
+ .../cfb05865f07824e2af055b19bef64b498d6d0103.webm  | Bin 0 -> 79943 bytes
+ .../d00149f10e85026ceb4bb711eb2fbd01a56e97e9.png   | Bin 130514 -> 0 bytes
+ .../d0f8f56ec273d2fc5103a12b4ecce22f3ae40a57.png   | Bin 0 -> 130467 bytes
+ .../d59eb7cfa8dadb6342a4068326c67ffc07024d32.md    | 171 ++++++++++++++++++++
+ .../dcb5e72b40e1abb708a70d5ebc348b5ff3d377e3.webm  | Bin 45070 -> 0 bytes
+ .../e3a2bc5d2ee095a0d4a7b3c6aacc7671080ce308.webm  | Bin 127952 -> 0 bytes
+ .../e416d30c09a8d106061f23b409b5c0a003b70ca1.png   | Bin 0 -> 37372 bytes
+ ... e81ea7650887ae98ba29a83b8120e7740c5c0067.webm} | Bin 1924 -> 1924 bytes
+ .../f4e7ee0d2525cf85b425aaf9309af837041a0fdc.webm  | Bin 0 -> 52324 bytes
+ .../f56a05caf8176df16c8d00dfcb99ac4dfe44f5ac.webm  | Bin 48110 -> 0 bytes
+ .../fad8436bedf4e71573b82662f8e7e92a7a152d9d.png   | Bin 0 -> 29996 bytes
+ .../faf0f994017a8d0ad738528048989a26054e74e8.webm  | Bin 80164 -> 0 bytes
+ ... ff1fffd1eeca68816519236ddcf62925d54146d0.webm} | Bin 2134 -> 2134 bytes
+ playwright-report/index.html                       |   2 +-
+ screenshots/bugs/fr01-bug-password-regex.png       | Bin 202509 -> 203918 bytes
+ .../fr09-bug-min-order-boundary-vip100-webkit.png  | Bin 182574 -> 182689 bytes
+ screenshots/bugs/fr12-bug-unauth-profile.png       | Bin 106122 -> 0 bytes
+ screenshots/bugs/fr12-bug-user-token-admin-ui.png  | Bin 130514 -> 130467 bytes
+ screenshots/bugs/image.png                         | Bin 0 -> 410408 bytes
+ tests/fr12-access-control.spec.ts                  |  16 +-
+ 88 files changed, 712 insertions(+), 894 deletions(-)
+
+commit 2c03f670eb456f8e9f77393e1bb36290e3cde2cf
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:21:20 +0700
+
+    docs: update git_commit_log.txt
+
+ git_commit_log.txt | 99 ++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 99 insertions(+)
+
 commit 38d6b94b9f313ed99b5d9cff501181a87e36cd35
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 22:21:19 +0700
