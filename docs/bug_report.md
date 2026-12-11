@@ -126,3 +126,11 @@ Thư mục `screenshots/bugs/` chứa đầy đủ **14 tệp ảnh chụp** min
 - **Kết quả mong đợi:** Hệ thống phát hiện token không có quyền quản trị, từ chối truy cập và chuyển hướng về trang đăng nhập Admin.
 - **Kết quả thực tế:** Giao diện `EShop Admin` hiển thị đầy đủ bảng điều khiển quản trị cho tài khoản khách hàng thường.
 - **Ảnh chụp:** [fr12-bug-user-token-admin-ui.png](../screenshots/bugs/fr12-bug-user-token-admin-ui.png)
+
+---
+
+## Minh Chứng Trang GitHub Issues (`KTPM2026/HW04`)
+
+Toàn bộ 8 lỗi trên đã được báo cáo công khai lên trang GitHub Issues tại [https://github.com/KTPM2026/HW04/issues](https://github.com/KTPM2026/HW04/issues) (`#11`–`#18`):
+- **Danh sách các issue (`#11`–`#18`):** [github-issues-list.png](../screenshots/github-issues/github-issues-list.png)
+- **Chi tiết issue `#18` kèm ảnh minh họa:** [github-issue-18-detail.png](../screenshots/github-issues/github-issue-18-detail.png)
