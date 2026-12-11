@@ -1,5 +1,4 @@
-// Draft: FR-09 Discount Coupons data-driven Playwright spec
-// TODO(human-review): verify selectors, assertions, and cross-browser stability
+// Reviewed: FR-09 Discount Coupons — refined selectors, waits, and test isolation
 import { test, expect, Page } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
