@@ -1,0 +1,159 @@
+{
+  "urls": {
+    "admin": "http://localhost:5174",
+    "web": "http://localhost:5173",
+    "api": "http://localhost:3000/api"
+  },
+  "accounts": {
+    "admin": {
+      "email": "admin@eshop.com",
+      "password": "Admin123!",
+      "expectedName": "Admin User",
+      "role": "admin"
+    },
+    "regularUser": {
+      "email": "test@eshop.com",
+      "password": "Test1234!",
+      "expectedName": "Test User",
+      "role": "user"
+    },
+    "invalidAdmin": {
+      "email": "nonexistent_admin@eshop.com",
+      "password": "WrongPassword123!"
+    }
+  },
+  "testCases": [
+    {
+      "id": "TC-FR12-01",
+      "title": "Unauthenticated visitor on Web Admin sees Admin Login form and no sidebar",
+      "type": "negative",
+      "scenario": "unauthenticated_admin_ui",
+      "expectedHeading": "Admin Login",
+      "hiddenSidebarText": "EShop Admin"
+    },
+    {
+      "id": "TC-FR12-02",
+      "title": "Valid admin login grants access to EShop Admin Dashboard and stores adminToken",
+      "type": "positive",
+      "scenario": "admin_login_success",
+      "accountKey": "admin",
+      "expectedSidebarHeading": "EShop Admin",
+      "expectedDashboardHeading": "Dashboard"
+    },
+    {
+      "id": "TC-FR12-03",
+      "title": "Authenticated admin can navigate all protected admin tabs",
+      "type": "positive",
+      "scenario": "admin_protected_tabs",
+      "accountKey": "admin",
+      "tabs": [
+        { "navLabel": "Danh mục", "expectedHeading": "Quản lý Danh mục" },
+        { "navLabel": "Sản phẩm", "expectedHeading": "Quản lý Sản phẩm" },
+        { "navLabel": "Mã Giảm Giá", "expectedHeading": "Quản lý Mã Giảm Giá" },
+        { "navLabel": "Đơn hàng", "expectedHeading": "Quản lý Đơn hàng" },
+        { "navLabel": "Người dùng", "expectedHeading": "Quản lý Người dùng" }
+      ]
+    },
+    {
+      "id": "TC-FR12-04",
+      "title": "Regular user login on Web Admin is blocked with role alert",
+      "type": "negative",
+      "scenario": "regular_user_admin_login_blocked",
+      "accountKey": "regularUser",
+      "expectedAlert": "Bạn không phải là admin!",
+      "expectedHeading": "Admin Login"
+    },
+    {
+      "id": "TC-FR12-05",
+      "title": "Invalid credentials on Web Admin show failure alert and keep login form",
+      "type": "negative",
+      "scenario": "invalid_admin_credentials",
+      "accountKey": "invalidAdmin",
+      "expectedAlert": "Đăng nhập thất bại",
+      "expectedHeading": "Admin Login"
+    },
+    {
+      "id": "TC-FR12-06",
+      "title": "Admin session persists across page reload when adminToken is valid",
+      "type": "positive",
+      "scenario": "admin_session_persistence",
+      "accountKey": "admin",
+      "expectedSidebarHeading": "EShop Admin",
+      "expectedDashboardHeading": "Dashboard"
+    },
+    {
+      "id": "TC-FR12-07",
+      "title": "Admin logout clears adminToken and returns to Admin Login form",
+      "type": "positive",
+      "scenario": "admin_logout",
+      "accountKey": "admin",
+      "logoutLabel": "Đăng xuất",
+      "expectedHeading": "Admin Login"
+    },
+    {
+      "id": "TC-FR12-08",
+      "title": "Tampered adminToken in localStorage is rejected and cleared on load",
+      "type": "edge",
+      "scenario": "tampered_admin_token_ui",
+      "tamperedToken": "eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwicm9sZSI6ImFkbWluIn0.invalid_sig",
+      "expectedHeading": "Admin Login"
+    },
+    {
+      "id": "TC-FR12-09",
+      "title": "Unauthenticated requests to protected APIs return 401 Unauthorized",
+      "type": "negative",
+      "scenario": "unauthenticated_api_401",
+      "endpoints": [
+        { "method": "GET", "path": "/admin/users", "expectedStatus": 401 },
+        { "method": "GET", "path": "/admin/orders", "expectedStatus": 401 },
+        { "method": "POST", "path": "/categories", "data": { "name": "Test" }, "expectedStatus": 401 },
+        { "method": "GET", "path": "/users/me", "expectedStatus": 401 }
+      ]
+    },
+    {
+      "id": "TC-FR12-10",
+      "title": "Malformed Bearer token on protected admin API returns 403 Forbidden",
+      "type": "edge",
+      "scenario": "malformed_bearer_api_403",
+      "tamperedToken": "tampered.jwt.token",
+      "endpoint": "/admin/users",
+      "expectedStatus": 403
+    },
+    {
+      "id": "TC-FR12-11",
+      "title": "Storefront regular user login grants user session and header greeting",
+      "type": "positive",
+      "scenario": "web_user_login",
+      "accountKey": "regularUser",
+      "expectedGreeting": "Chào, Test User",
+      "logoutButtonText": "Thoát"
+    },
+    {
+      "id": "TC-FR12-12",
+      "title": "[BUG-FR12-01] Regular user JWT should be rejected (403) by /api/admin/users",
+      "type": "negative",
+      "scenario": "rbac_regular_user_admin_api",
+      "accountKey": "regularUser",
+      "endpoint": "/admin/users",
+      "expectedStatus": 403
+    },
+    {
+      "id": "TC-FR12-13",
+      "title": "[BUG-FR12-02] Injecting regular user JWT into adminToken should not grant Admin UI access",
+      "type": "negative",
+      "scenario": "rbac_regular_user_token_in_admin_ui",
+      "accountKey": "regularUser",
+      "expectedHeading": "Admin Login",
+      "screenshotPath": "screenshots/bugs/fr12-bug-user-token-admin-ui.png"
+    },
+    {
+      "id": "TC-FR12-14",
+      "title": "[BUG-FR12-03] Unauthenticated visit to /profile on storefront should redirect to /login",
+      "type": "negative",
+      "scenario": "unauthenticated_web_profile_guard",
+      "route": "/profile",
+      "expectedUrlPattern": "/login",
+      "screenshotPath": "screenshots/bugs/fr12-bug-unauth-profile.png"
+    }
+  ]
+}
