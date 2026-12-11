@@ -1,3 +1,27 @@
+commit 10054bdc9e46aff5afc706ba8fffe155e46fef94
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 23:23:13 +0700
+
+    docs: link GitHub repo (LCHLong/23120294_HW04_AI_Automation) and KTPM2026/HW04 issues #11-#18
+
+ README.md             |   5 +++--
+ docs/bug_report.docx  | Bin 16422 -> 16933 bytes
+ docs/bug_report.md    |  22 ++++++++++++----------
+ docs/bug_report.pdf   | Bin 461049 -> 477856 bytes
+ docs/main_report.docx | Bin 17225 -> 17571 bytes
+ docs/main_report.md   |   3 ++-
+ docs/main_report.pdf  | Bin 551684 -> 555168 bytes
+ 7 files changed, 17 insertions(+), 13 deletions(-)
+
+commit 17662629775d9fce31f8e868b767cec3cdaacd31
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 22:57:25 +0700
+
+    docs: update git_commit_log.txt
+
+ git_commit_log.txt | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
+
 commit 73685eed0e154fc6257dd07f44be7f08d5610167
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 22:57:25 +0700
