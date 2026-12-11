@@ -1,3 +1,96 @@
+commit 2e70d7c3d5155c31561d40056eca059f1bf9d725
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 21:52:30 +0700
+
+    docs: rewrite reports in Vietnamese (MSSV 23120294), update playwright-report, and regenerate PDFs
+
+ README.md                                          |  85 +++++----
+ docs/ai_audit_report.md                            |  79 +++++---
+ docs/ai_audit_report.pdf                           | Bin 210542 -> 468493 bytes
+ docs/bug_report.md                                 | 200 ++++++++++-----------
+ docs/bug_report.pdf                                | Bin 350531 -> 510494 bytes
+ docs/demo_video_script_vi.md                       |   6 +-
+ docs/main_report.md                                | 109 +++++------
+ docs/main_report.pdf                               | Bin 358382 -> 544434 bytes
+ .../0116d2324b59240c8550a0397e08f57b3b5b28ed.webm  | Bin 107152 -> 0 bytes
+ .../03b299ad158e1336be7e56a61cf6414b9640403e.webm  | Bin 98875 -> 0 bytes
+ .../06a70446b3e18170c046c4442810ec967cf097cb.png   | Bin 0 -> 47878 bytes
+ ...> 0d92863d74ebe24737dd861883f5b899b25cfe8b.png} | Bin 177329 -> 177223 bytes
+ ... 0fc9b829d5d961ec07f561adbe40faaf3a8dab5e.webm} | Bin 52486 -> 52038 bytes
+ .../132109449d0f6b348c6b2320e2615730fc3618ea.png   | Bin 48298 -> 0 bytes
+ .../161b6345509fa9983c4f6d6a1454fde6e9088a7e.webm  | Bin 0 -> 54561 bytes
+ .../1897f821774a7130f9a63096f80dfc73f3db6d3d.webm  | Bin 0 -> 87170 bytes
+ .../1b1373e3ac9c85482e958bc1414e25f28d0d122f.webm  | Bin 0 -> 86336 bytes
+ ...=> 250f22605027f13d98fb515c37c1b55e16e6bca7.md} |   2 +-
+ .../2562e51cd4dcc6ab6ff0cc39c39aee4c37f45671.webm  | Bin 56095 -> 0 bytes
+ .../2d90fa552d5f0254976283a632d9555a60cbedd3.webm  | Bin 0 -> 71799 bytes
+ .../2dc1b3b6944e4879b8270871d474a3bc0e221889.webm  | Bin 0 -> 59005 bytes
+ .../3b93ab9dbca6326b7718cd620e6fe92efacbf9de.png   | Bin 0 -> 29559 bytes
+ .../44669931563570244ad84a0d2c49abbd0a5bb31b.webm  | Bin 0 -> 99194 bytes
+ ... 49624f7aa35460fc9d604ce2f004f87b229b6d5d.webm} | Bin 1924 -> 1924 bytes
+ .../49f0cd946316edda0926d5d1f685dc41c8bca512.webm  | Bin 0 -> 129229 bytes
+ .../4dd3f8dc17ba1c052868d83679228dac8492c60d.webm  | Bin 0 -> 50426 bytes
+ .../50b1887ab18abd779ec26c2999f1a8ecf9f45b13.webm  | Bin 0 -> 77284 bytes
+ .../512eba2e0563569ad999f568085dc6c187814d0f.webm  | Bin 0 -> 54048 bytes
+ .../54637d445602f82db6fb43c888d04f5879ef73fd.png   | Bin 57080 -> 0 bytes
+ .../609db1503130665316f86adb91bd3bb15d07ea5b.webm  | Bin 0 -> 103117 bytes
+ ... 62e3fa0c1aa9baa51a62eba6ca8bb52fe7b01046.webm} | Bin 2200 -> 2167 bytes
+ .../6ab77c7f7578fef66e9a0eacf7639dbb84dafa62.webm  | Bin 71280 -> 0 bytes
+ .../6c017030a46f19c0451d1053577bc79a3b5ff7ae.webm  | Bin 0 -> 83927 bytes
+ .../6c5aff8eb31029b6cefb3671b577aaa7468c8fd5.png   | Bin 0 -> 37238 bytes
+ ...> 6c7c135a5b4c98841fd0e26d411e39714dfcb284.png} | Bin 179282 -> 178039 bytes
+ .../6e42f5ecc1014fe51de6b2a399b8682963e5c203.webm  | Bin 160486 -> 0 bytes
+ .../70b2e59239b857e466e28a679ca3add7e91f3254.webm  | Bin 0 -> 63985 bytes
+ .../725fcad19536ff95fa4fc769c506b241a2ee0eb8.png   | Bin 0 -> 131450 bytes
+ ...=> 757c1006ee4f7a3715b7c27457b38d6f350c7d1b.md} |   2 +-
+ .../7728cf8db8ec7d5ed465741fdb18111eaaf14b1c.png   | Bin 0 -> 56906 bytes
+ .../7970e36cc9907ff765422e8d12025648781051e4.png   | Bin 29736 -> 0 bytes
+ .../79fe73cfe71f9f0f0cfcb64ea688e34c7740a09e.webm  | Bin 0 -> 40068 bytes
+ .../7a08a3660a06c015ba70f54c7da4b344156c3ccc.png   | Bin 131417 -> 0 bytes
+ ...=> 7a1f49295a012d49ff49c966292be2dc647bb1a2.md} |   2 +-
+ ...=> 7d4fbb70da5bc2afbc78012c4c22a90db0b0a796.md} |   2 +-
+ .../81b34ea9bed8aaee5f7f2f846b972d9c7c4a7097.webm  | Bin 0 -> 2155 bytes
+ .../83c67cdd8168762f4d1c4856157535c8b50586d7.webm  | Bin 102000 -> 0 bytes
+ .../840b1222144a7cf72edb4c6143af93dedc37c46c.webm  | Bin 73813 -> 0 bytes
+ .../8537680927850ccae525e9a73c5c04c54b31d954.webm  | Bin 62998 -> 0 bytes
+ .../8a7d5ed4813ac515812c2e9e01df99238b370055.webm  | Bin 0 -> 49977 bytes
+ .../8aaae7fa242fe8f748f2c8d04917e236a1db39f6.webm  | Bin 51739 -> 0 bytes
+ ...=> 8bd1305a13eb8eb879847ebc56642ee0d185d403.md} |   2 +-
+ .../91bb2e635219ea4f762d5fdbfed4eb3e7bf7cf77.webm  | Bin 0 -> 151729 bytes
+ .../984598fb3cef0b0ed444b7b3be5b4d9413a33721.webm  | Bin 62721 -> 0 bytes
+ .../a03a7df304d72942f7d3a307d8801644c61ff023.webm  | Bin 0 -> 85339 bytes
+ .../a13eacec77d016f85680ac27bfe074c1dcb11a81.webm  | Bin 128904 -> 0 bytes
+ .../acdf5298910141483bfc15f61a2aae7cf1978323.md    | 179 ------------------
+ .../b1d663f3cce954273acc1ecef2c498f403bdda9a.webm  | Bin 0 -> 40738 bytes
+ .../b5cab02c64b2e43baab58f1247458c120f3a2d49.webm  | Bin 0 -> 102528 bytes
+ .../b83a1c99e93d3e5d4607c180423612f87d5cc685.png   | Bin 36853 -> 0 bytes
+ .../c5403665a4f931514d335ae8ff830a4d136631d9.md    | 157 ----------------
+ .../cee4fdcfa9494232c7ff4a18b01309cf1f896de5.webm  | Bin 0 -> 76808 bytes
+ .../d21613878269b28ad6025c4617086bad08756786.webm  | Bin 0 -> 97927 bytes
+ .../d45b5d9767d062df4f09399a6c35fce7f8a1ae6a.webm  | Bin 121286 -> 0 bytes
+ .../db7121285a667d11f3eacb05a6b5748acf3e7d4e.webm  | Bin 0 -> 146102 bytes
+ .../dd1cd4aedb7bf699c0ff5f6644c40176fabe6b96.webm  | Bin 102793 -> 0 bytes
+ .../dd7131f4dc41ea2db6138cd0e2e279d493fa9911.webm  | Bin 71967 -> 0 bytes
+ .../eebaaef50b56621bba5a1ee6ac89ad3dd75aa872.webm  | Bin 89671 -> 0 bytes
+ .../f616d11af7c8975097f12e14b322708244592056.webm  | Bin 0 -> 74838 bytes
+ .../f7a795902610a43fd298869e57ac1e0f5e66f61c.webm  | Bin 100995 -> 0 bytes
+ ...=> fd697442399f7169fe90ec389f18e508a5f06927.md} |   2 +-
+ playwright-report/index.html                       |   2 +-
+ playwright.config.ts                               |   2 +-
+ screenshots/bugs/fr01-bug-password-regex.png       | Bin 204175 -> 202977 bytes
+ .../bugs/fr09-bug-percent-formula-webkit.png       | Bin 198310 -> 198223 bytes
+ screenshots/bugs/fr12-bug-user-token-admin-ui.png  | Bin 131417 -> 131450 bytes
+ 76 files changed, 277 insertions(+), 554 deletions(-)
+
+commit b32bf2890d9715aa426281cb109dfe01a4c9843a
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:44 +0700
+
+    docs: export git_commit_log.txt
+
+ git_commit_log.txt | 198 +++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 198 insertions(+)
+
 commit 1739894aa5852fe3b3b53ae8517c7301dea807c8
 Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
 Date:   2026-12-11 15:42:44 +0700
