@@ -1,0 +1,198 @@
+commit 1739894aa5852fe3b3b53ae8517c7301dea807c8
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:44 +0700
+
+    docs: add multi-browser HTML report, bug screenshots, reports (MD+PDF), and README
+
+ README.md                                          |  45 +++++
+ docs/ai_audit_report.md                            |  35 ++++
+ docs/ai_audit_report.pdf                           | Bin 0 -> 210542 bytes
+ docs/bug_report.md                                 | 117 +++++++++++++
+ docs/bug_report.pdf                                | Bin 0 -> 350531 bytes
+ docs/demo_video_script_vi.md                       |  45 +++++
+ docs/main_report.md                                |  99 +++++++++++
+ docs/main_report.pdf                               | Bin 0 -> 358382 bytes
+ .../0116d2324b59240c8550a0397e08f57b3b5b28ed.webm  | Bin 0 -> 107152 bytes
+ .../03b299ad158e1336be7e56a61cf6414b9640403e.webm  | Bin 0 -> 98875 bytes
+ .../099adde60cc0ae24a8ea1af5c86d0074be885991.md    | 189 +++++++++++++++++++++
+ .../0c2e2ca1db0fc5d346502105686548a44258fb9f.png   | Bin 0 -> 60114 bytes
+ .../0e2fdf259be51f45daca1f0c07d827c77aae7f36.png   | Bin 0 -> 29271 bytes
+ .../10670dcd94f9b6d43bace3903c5c8e6a0298ba24.md    | 167 ++++++++++++++++++
+ .../12236167a45665a3d1a5f335e3d0c590408f9bb5.md    | 157 +++++++++++++++++
+ .../132109449d0f6b348c6b2320e2615730fc3618ea.png   | Bin 0 -> 48298 bytes
+ .../1afb05b520c6deeee09d6f693748e796e34bd6d9.png   | Bin 0 -> 106122 bytes
+ .../207723d1f1b3a16b97cf3da89962889b78d2c3de.png   | Bin 0 -> 50492 bytes
+ .../22956322dc823095e78f1250247baccabf1bb31d.md    | 167 ++++++++++++++++++
+ .../245712257e5df8ecdfd7e19f9a9cbbf577fb03dd.md    | 179 +++++++++++++++++++
+ .../2562e51cd4dcc6ab6ff0cc39c39aee4c37f45671.webm  | Bin 0 -> 56095 bytes
+ .../30dff9033ff5002979e7eb3ac1a841237ecb26e9.md    | 179 +++++++++++++++++++
+ .../3aa8277881d189f9a90edad01ee5a779c50e7db9.md    | 167 ++++++++++++++++++
+ .../41505e1f9f48f6541706119f53718ab7affbb4f2.webm  | Bin 0 -> 2200 bytes
+ .../4c481249e6c629bfd9b98357df5126dded3f6739.md    | 167 ++++++++++++++++++
+ .../4d762a56dca99a0d62ebcf8ed27681836b5d74e3.md    | 179 +++++++++++++++++++
+ .../519874c90b026e864332369e27b133b93b2bbada.png   | Bin 0 -> 67988 bytes
+ .../54637d445602f82db6fb43c888d04f5879ef73fd.png   | Bin 0 -> 57080 bytes
+ .../5706b7ad63d6123acd22340ea68f78a33d37f753.md    | 179 +++++++++++++++++++
+ .../66824d878e51dbb5fea4ca80b0811e2486d36235.png   | Bin 0 -> 182013 bytes
+ .../6ab77c7f7578fef66e9a0eacf7639dbb84dafa62.webm  | Bin 0 -> 71280 bytes
+ .../6e42f5ecc1014fe51de6b2a399b8682963e5c203.webm  | Bin 0 -> 160486 bytes
+ .../70098fe84529459e2f7bcad56895f3a33ad50a13.md    | 174 +++++++++++++++++++
+ .../78485ad26ab49de2007fe98b0854715a58aaf5b6.png   | Bin 0 -> 4254 bytes
+ .../7970e36cc9907ff765422e8d12025648781051e4.png   | Bin 0 -> 29736 bytes
+ .../7a08a3660a06c015ba70f54c7da4b344156c3ccc.png   | Bin 0 -> 131417 bytes
+ .../7ba2979a29edeac2d64d36756c31ed3aa4a8a453.webm  | Bin 0 -> 52486 bytes
+ .../7c16ddcd6a8296dead48052dc9ec9fc246839978.webm  | Bin 0 -> 1924 bytes
+ .../83c67cdd8168762f4d1c4856157535c8b50586d7.webm  | Bin 0 -> 102000 bytes
+ .../840b1222144a7cf72edb4c6143af93dedc37c46c.webm  | Bin 0 -> 73813 bytes
+ .../8459cde70693614876d94f583cd6b0d2dd5f768f.png   | Bin 0 -> 133828 bytes
+ .../8537680927850ccae525e9a73c5c04c54b31d954.webm  | Bin 0 -> 62998 bytes
+ .../8aaae7fa242fe8f748f2c8d04917e236a1db39f6.webm  | Bin 0 -> 51739 bytes
+ .../8e5f5a566be0c3f56e20120e9505394243f30654.png   | Bin 0 -> 21328 bytes
+ .../8ff433dea164d87ff961bab28035a86fed3c4c29.md    | 189 +++++++++++++++++++++
+ .../94ec9f847a83a2e9825d3db44c0114ea3beac56f.md    | 175 +++++++++++++++++++
+ .../984598fb3cef0b0ed444b7b3be5b4d9413a33721.webm  | Bin 0 -> 62721 bytes
+ .../9f94dcb70da48b793e8d448f7ef6815f6981c73f.png   | Bin 0 -> 60266 bytes
+ .../a13eacec77d016f85680ac27bfe074c1dcb11a81.webm  | Bin 0 -> 128904 bytes
+ .../a4247cc3d5bdee484c3d73c23243b0a467ab8c70.png   | Bin 0 -> 49783 bytes
+ .../a5bacc9a1a057c8039d6058834a9342962e87d35.png   | Bin 0 -> 18952 bytes
+ .../a7242ff129a9d2882c0d6abf3cb0d4996bfe20c4.png   | Bin 0 -> 51032 bytes
+ .../aae3342a179437a299aed2a219bb57689ef528dc.png   | Bin 0 -> 59975 bytes
+ .../abb5251763c56fd640517238173eaa3f541a749d.md    | 179 +++++++++++++++++++
+ .../acdf5298910141483bfc15f61a2aae7cf1978323.md    | 179 +++++++++++++++++++
+ .../b25159364f3d98eb7903aacd25f720dc1894d71c.png   | Bin 0 -> 177329 bytes
+ .../b36c474abb692c31bbc4b82c9c938f863dcd0365.md    | 189 +++++++++++++++++++++
+ .../b66229391ba296fe67f814865f15f0d39bc42335.png   | Bin 0 -> 182689 bytes
+ .../b68501ea56ca145b82eb6a9437403b7e9163bc68.png   | Bin 0 -> 35567 bytes
+ .../b83a1c99e93d3e5d4607c180423612f87d5cc685.png   | Bin 0 -> 36853 bytes
+ .../c5403665a4f931514d335ae8ff830a4d136631d9.md    | 157 +++++++++++++++++
+ .../d2e38ecef6f03c2c0b16064b6bc41ef94c9cfdec.md    | 174 +++++++++++++++++++
+ .../d45b5d9767d062df4f09399a6c35fce7f8a1ae6a.webm  | Bin 0 -> 121286 bytes
+ .../d7a5eed98f52b3a8ab83bfb6cda4263aac918b89.png   | Bin 0 -> 5212 bytes
+ .../db002ef0323c5095e0d02f44f766af37bcc8bff6.md    | 179 +++++++++++++++++++
+ .../dd1cd4aedb7bf699c0ff5f6644c40176fabe6b96.webm  | Bin 0 -> 102793 bytes
+ .../dd7131f4dc41ea2db6138cd0e2e279d493fa9911.webm  | Bin 0 -> 71967 bytes
+ .../e0f367aa47cab95f7dbc736740c3960abcef3603.md    | 174 +++++++++++++++++++
+ .../eebaaef50b56621bba5a1ee6ac89ad3dd75aa872.webm  | Bin 0 -> 89671 bytes
+ .../f359f7c523136eeeeead585c2916e690e449fa99.png   | Bin 0 -> 179282 bytes
+ .../f7a795902610a43fd298869e57ac1e0f5e66f61c.webm  | Bin 0 -> 100995 bytes
+ playwright-report/index.html                       |  90 ++++++++++
+ screenshots/bugs/fr01-bug-duplicate-email.png      | Bin 0 -> 133828 bytes
+ screenshots/bugs/fr01-bug-invalid-email.png        | Bin 0 -> 133828 bytes
+ screenshots/bugs/fr01-bug-password-regex.png       | Bin 0 -> 204175 bytes
+ ...fr09-bug-min-order-boundary-bigbuy-chromium.png | Bin 0 -> 51032 bytes
+ .../fr09-bug-min-order-boundary-bigbuy-firefox.png | Bin 0 -> 60114 bytes
+ .../fr09-bug-min-order-boundary-bigbuy-webkit.png  | Bin 0 -> 182013 bytes
+ ...fr09-bug-min-order-boundary-vip100-chromium.png | Bin 0 -> 50492 bytes
+ .../fr09-bug-min-order-boundary-vip100-firefox.png | Bin 0 -> 60266 bytes
+ .../fr09-bug-min-order-boundary-vip100-webkit.png  | Bin 0 -> 182689 bytes
+ .../bugs/fr09-bug-percent-formula-chromium.png     | Bin 0 -> 56379 bytes
+ .../bugs/fr09-bug-percent-formula-firefox.png      | Bin 0 -> 66606 bytes
+ .../bugs/fr09-bug-percent-formula-webkit.png       | Bin 0 -> 198310 bytes
+ screenshots/bugs/fr12-bug-unauth-profile.png       | Bin 0 -> 106122 bytes
+ screenshots/bugs/fr12-bug-user-token-admin-ui.png  | Bin 0 -> 131417 bytes
+ 86 files changed, 3930 insertions(+)
+
+commit 0dd9fba28f4d80580fddf3347958d0ea4bca2dbd
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    test(fr12): finalize cross-browser assertions and bug screenshot capture
+
+ tests/fr12-access-control.spec.ts | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit d92a20574861869200feda4c68ede29a075bd783
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    fix(fr12): apply human-review selector, wait, and isolation fixes
+
+ tests/fr12-access-control.spec.ts | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 3aaf7fdace69fb18a1a0e55c5707a27405de4b01
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    feat(fr12): add data-driven FR-12 Access Control test data and initial spec
+
+ data/fr12-access-control.json     | 159 +++++++++++++++++++++++
+ tests/fr12-access-control.spec.ts | 261 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 420 insertions(+)
+
+commit 73f7566b96bf86d4c47104d37798595aab76e601
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    test(fr09): finalize cross-browser assertions and bug screenshot capture
+
+ tests/fr09-coupons.spec.ts | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit c20d8bbc230876ee110c32e3687de2279d6baae2
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    fix(fr09): apply human-review selector, wait, and isolation fixes
+
+ tests/fr09-coupons.spec.ts | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 6195480e0f9b6108f5ffbb342cc6c41e33bdd48d
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    feat(fr09): add data-driven FR-09 Discount Coupons test data and initial spec
+
+ data/fr09-coupons.json     | 184 +++++++++++++++++++++++++++++++++++++++++++++
+ tests/fr09-coupons.spec.ts | 182 ++++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 366 insertions(+)
+
+commit 20d01423e267581663382ae7cc7ee3d03277b380
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    test(fr01): finalize cross-browser assertions and bug screenshot capture
+
+ tests/fr01-register.spec.ts | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 2b66131d28d383f9c764d16ec2f5b1184ce11720
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    fix(fr01): apply human-review selector, wait, and isolation fixes
+
+ tests/fr01-register.spec.ts | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit c6af8e593fb7192a868a91d916d662a63b2a7dd3
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    feat(fr01): add data-driven FR-01 Account Registration test data and initial spec
+
+ data/fr01-register.json     | 172 ++++++++++++++++++++++++++++++++++++++++++++
+ tests/fr01-register.spec.ts | 134 ++++++++++++++++++++++++++++++++++
+ 2 files changed, 306 insertions(+)
+
+commit e173b367844e83e4ac47333cf51593cf43a3b928
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    feat(skill): add reusable hw04-playwright-automation Agent Skill
+
+ .agents/skills/hw04-playwright-automation/SKILL.md | 73 ++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+
+commit be1f4b393825d77bd003a88b64b70318198a56b6
+Author: Long Nguyen <long.nguyen@student.hcmus.edu.vn>
+Date:   2026-12-11 15:42:43 +0700
+
+    chore: initialize Playwright TypeScript project and 3-browser config
+
+ .gitignore           |  3 +++
+ package.json         | 16 ++++++++++++++
+ playwright.config.ts | 61 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tsconfig.json        | 13 +++++++++++
+ 4 files changed, 93 insertions(+)
