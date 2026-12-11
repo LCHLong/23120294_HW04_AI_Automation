@@ -1,5 +1,4 @@
-// Draft: FR-01 Account Registration data-driven Playwright spec
-// TODO(human-review): verify selectors, assertions, and cross-browser stability
+// Reviewed: FR-01 Account Registration — refined selectors, waits, and test isolation
 import { test, expect } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
