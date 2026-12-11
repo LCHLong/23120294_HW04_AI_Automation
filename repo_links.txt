@@ -1,0 +1,38 @@
+TỔNG HỢP CÁC LINK REPOSITORY & CÔNG DỤNG — HW04 (23120294 - Lê Chí Hoàng Long)
+================================================================================
+
+1. Repository Mã Nguồn Kiểm Thử Tự Động (Public — Nộp bài cá nhân)
+   - Link: https://github.com/LCHLong/23120294_HW04_AI_Automation
+   - Công dụng:
+     + Chứa toàn bộ mã nguồn automation Playwright (data/fr01-register.json,
+       data/fr09-coupons.json, data/fr12-access-control.json và 3 file tests/*.spec.ts).
+     + Chứa cấu hình chạy đa trình duyệt (Chromium, Firefox, WebKit) và HTML Report
+       (playwright-report/index.html) có metadata "Run by: 23120294".
+     + Chứa Agent Skill (.agents/skills/hw04-playwright-automation/SKILL.md),
+       14 ảnh chụp lỗi SUT (screenshots/bugs/), 2 ảnh chụp GitHub Issues
+       (screenshots/github-issues/), bộ báo cáo (.md, .pdf, .docx) và lịch sử
+       commit (git_commit_log.txt — gồm 9 commits chỉnh sửa file .spec.ts).
+
+2. Repository Ghi Nhận Lỗi — GitHub Issues (Public — Nhóm KTPM2026)
+   - Link trang Issues: https://github.com/KTPM2026/HW04/issues
+   - Link repo: https://github.com/KTPM2026/HW04
+   - Công dụng:
+     + Nơi log tập trung các lỗi thực tế (Bug Issues) của nhóm trên SUT EShop,
+       đính kèm bước tái hiện và ảnh chụp minh chứng (label: bug).
+     + Danh sách 8 Bug Issues của Lê Chí Hoàng Long (23120294):
+       * #11 (BUG-FR01-01): https://github.com/KTPM2026/HW04/issues/11
+       * #12 (BUG-FR01-02): https://github.com/KTPM2026/HW04/issues/12
+       * #13 (BUG-FR01-03): https://github.com/KTPM2026/HW04/issues/13
+       * #14 (BUG-FR09-01): https://github.com/KTPM2026/HW04/issues/14
+       * #15 (BUG-FR09-02): https://github.com/KTPM2026/HW04/issues/15
+       * #16 (BUG-FR09-03): https://github.com/KTPM2026/HW04/issues/16
+       * #17 (BUG-FR12-01): https://github.com/KTPM2026/HW04/issues/17
+       * #18 (BUG-FR12-02): https://github.com/KTPM2026/HW04/issues/18
+
+3. Repository Hệ Thống Được Kiểm Thử (SUT — EShop)
+   - Link repo nhóm đang dùng (local eshop-sut): https://github.com/KTPM2026/eshop-sut
+   - Link repo gốc trong đề bài: https://github.com/ttbhanh/eshop-sut
+   - Công dụng:
+     + Hệ thống thương mại điện tử EShop (Backend API cổng 3000, Web Storefront
+       cổng 5173, Web Admin cổng 5174) dùng làm đối tượng kiểm thử (SUT).
+     + Giữ nguyên mã nguồn gốc, không chỉnh sửa code SUT trong quá trình làm HW04.
