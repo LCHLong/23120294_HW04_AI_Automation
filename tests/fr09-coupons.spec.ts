@@ -31,27 +31,27 @@ const DEFAULT_TEST_PASSWORD = process.env.COUPON_TEST_PASSWORD || 'Test1234!';
 async function loginViaUI(page: Page, email: string, password: string) {
   await page.goto('/login');
   const form = page.locator('form');
-  await form.locator('input').nth(0).fill(email);
-  await form.locator('input').nth(1).fill(password);
+  await form.locator('div').filter({ hasText: 'Username' }).locator('input').fill(email);
+  await form.locator('div').filter({ hasText: 'Mật khẩu' }).locator('input').fill(password);
   await Promise.all([
     page.waitForURL((url) => url.pathname === '/'),
-    form.locator('button[type="submit"]').click(),
+    page.getByRole('button', { name: 'Sign In' }).click(),
   ]);
 }
 
 async function addProductAndGoToCheckout(page: Page) {
-  const firstAddBtn = page.locator('button:has-text("Thêm vào giỏ")').first();
+  const firstAddBtn = page.getByRole('button', { name: 'Thêm vào giỏ' }).first();
   await expect(firstAddBtn).toBeVisible();
   await firstAddBtn.click();
 
   await page.locator('header a[href="/cart"]').click();
   await expect(page).toHaveURL(/\/cart$/);
 
-  const checkoutBtn = page.locator('button:has-text("Tiến hành thanh toán")');
+  const checkoutBtn = page.getByRole('button', { name: 'Tiến hành thanh toán' });
   await expect(checkoutBtn).toBeVisible();
   await checkoutBtn.click();
   await expect(page).toHaveURL(/\/checkout$/);
-  await expect(page.locator('h2:has-text("Xác Nhận Đơn Hàng")')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Xác Nhận Đơn Hàng' })).toBeVisible();
 }
 
 test.describe('FR-09: Discount Coupons (Data-Driven)', () => {
@@ -77,8 +77,8 @@ test.describe('FR-09: Discount Coupons (Data-Driven)', () => {
       await addProductAndGoToCheckout(page);
 
       const totalInput = page.locator('input[type="number"]');
-      const couponInput = page.locator('input[placeholder="Nhập mã giảm giá..."]');
-      const applyBtn = page.locator('button:has-text("Áp dụng")');
+      const couponInput = page.getByPlaceholder('Nhập mã giảm giá...');
+      const applyBtn = page.getByRole('button', { name: 'Áp dụng' });
       const errorMsg = page.locator('p.text-red-600');
       const successBox = page.locator('div.text-green-700');
       const grandTotal = page.locator('span.font-bold.text-xl');
@@ -121,16 +121,16 @@ test.describe('FR-09: Discount Coupons (Data-Driven)', () => {
         expect(firstApplyRes.status()).toBe(200);
         await expect(successBox).toBeVisible();
 
-        const confirmBtn = page.locator('button:has-text("Xác Nhận Thanh Toán")');
+        const confirmBtn = page.getByRole('button', { name: 'Xác Nhận Thanh Toán' });
         const [usageRes] = await Promise.all([
           page.waitForResponse((res) => res.url().includes('/api/coupon-usage')),
           confirmBtn.click(),
         ]);
         expect(usageRes.status()).toBe(200);
-        await expect(page.locator('h2:has-text("Thanh toán thành công!")')).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'Thanh toán thành công!' })).toBeVisible();
 
         // Navigate back via SPA ("Quay lại trang chủ") so AuthContext user remains loaded
-        await page.locator('button:has-text("Quay lại trang chủ")').click();
+        await page.getByRole('button', { name: 'Quay lại trang chủ' }).click();
         await expect(page).toHaveURL((url) => url.pathname === '/');
         await addProductAndGoToCheckout(page);
         await totalInput.fill(String(tc.orderTotal));
