@@ -24,7 +24,9 @@ interface CouponTestCase {
 const dataPath = path.resolve(__dirname, '../data/fr09-coupons.json');
 const testCases: CouponTestCase[] = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 const bugScreenshotDir = path.resolve(__dirname, '../screenshots/bugs');
-const API_BASE = 'http://localhost:3000';
+const API_BASE = process.env.API_BASE || 'http://localhost:3000';
+const DEFAULT_TEST_EMAIL = process.env.COUPON_TEST_EMAIL || 'test@eshop.com';
+const DEFAULT_TEST_PASSWORD = process.env.COUPON_TEST_PASSWORD || 'Test1234!';
 
 async function loginViaUI(page: Page, email: string, password: string) {
   await page.goto('/login');
@@ -59,8 +61,8 @@ test.describe('FR-09: Discount Coupons (Data-Driven)', () => {
 
   for (const tc of testCases) {
     test(`${tc.id}: ${tc.description}`, async ({ page, request }, testInfo) => {
-      let email = 'test@eshop.com';
-      const password = 'Test1234!';
+      let email = DEFAULT_TEST_EMAIL;
+      const password = DEFAULT_TEST_PASSWORD;
 
       if (tc.action === 'checkout_then_reapply') {
         const uniqueSuffix = `${Date.now()}_${Math.floor(Math.random() * 100000)}`;
