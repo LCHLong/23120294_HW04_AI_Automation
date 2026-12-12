@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 import fs from 'fs';
 import path from 'path';
 
@@ -25,6 +25,10 @@ interface RegisterTestCase {
 const dataPath = path.resolve(__dirname, '../data/fr01-register.json');
 const testCases: RegisterTestCase[] = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 
+/**
+ * Resolves a unique per-browser email when `emailPrefix` is provided,
+ * preventing SQLite unique-email collisions across Chromium, Firefox, and WebKit.
+ */
 function resolveEmail(tc: RegisterTestCase, browserName: string): string {
   if (tc.email !== undefined) return tc.email;
   if (tc.emailPrefix) {
@@ -32,6 +36,13 @@ function resolveEmail(tc: RegisterTestCase, browserName: string): string {
     return `${tc.emailPrefix}_${browserName}_${unique}@eshop.com`;
   }
   return '';
+}
+
+/** Saves a full-page bug evidence screenshot, creating parent directories if needed. */
+async function captureBugScreenshot(page: Page, relativePath: string): Promise<void> {
+  const screenshotFullPath = path.resolve(__dirname, '..', relativePath);
+  fs.mkdirSync(path.dirname(screenshotFullPath), { recursive: true });
+  await page.screenshot({ path: screenshotFullPath, fullPage: true });
 }
 
 test.describe('FR-01: Account Registration (Data-Driven)', () => {
@@ -88,9 +99,7 @@ test.describe('FR-01: Account Registration (Data-Driven)', () => {
 
       // For TC12 & TC13, capture the filled /register form right before clicking Đăng Ký
       if (tc.bugScreenshot && tc.expectedOutcome === 'rejected') {
-        const screenshotFullPath = path.resolve(__dirname, '..', tc.bugScreenshot);
-        fs.mkdirSync(path.dirname(screenshotFullPath), { recursive: true });
-        await page.screenshot({ path: screenshotFullPath, fullPage: true });
+        await captureBugScreenshot(page, tc.bugScreenshot);
       }
 
       // Cases that expect network call or navigation
@@ -105,10 +114,8 @@ test.describe('FR-01: Account Registration (Data-Driven)', () => {
       const response = await responsePromise;
 
       if (tc.bugScreenshot && tc.expectedOutcome !== 'rejected') {
-        const screenshotFullPath = path.resolve(__dirname, '..', tc.bugScreenshot);
-        fs.mkdirSync(path.dirname(screenshotFullPath), { recursive: true });
         await errorBanner.waitFor({ state: 'visible', timeout: 2000 }).catch(() => {});
-        await page.screenshot({ path: screenshotFullPath, fullPage: true });
+        await captureBugScreenshot(page, tc.bugScreenshot);
       }
 
       if (tc.expectedOutcome === 'success') {
