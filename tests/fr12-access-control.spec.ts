@@ -59,6 +59,7 @@ interface Fr12DataFile {
 const dataPath = path.resolve(__dirname, '../data/fr12-access-control.json');
 const testData: Fr12DataFile = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
 
+/** Logs into the Web Admin portal (port 5174) with email and password. */
 async function loginAdminUI(page: Page, email: string, password: string): Promise<void> {
   await page.goto(testData.urls.admin);
   const emailInput = page.getByPlaceholder('Email');
@@ -68,6 +69,18 @@ async function loginAdminUI(page: Page, email: string, password: string): Promis
   await passwordInput.fill(password);
   await expect(passwordInput).toHaveValue(password);
   await page.getByRole('button', { name: 'Login' }).click();
+}
+
+/** Logs into the Web Storefront portal (port 5173) using its Username/Mật khẩu form. */
+async function loginWebUserUI(page: Page, email: string, password: string): Promise<void> {
+  await page.goto(`${testData.urls.web}/login`);
+  const emailInput = page.locator('form div').filter({ hasText: 'Username' }).locator('input');
+  const passwordInput = page.locator('form div').filter({ hasText: 'Mật khẩu' }).locator('input');
+  await emailInput.fill(email);
+  await expect(emailInput).toHaveValue(email);
+  await passwordInput.fill(password);
+  await expect(passwordInput).toHaveValue(password);
+  await page.getByRole('button', { name: 'Sign In' }).click();
 }
 
 test.describe('FR-12: Access Control & Role-Based Authorization (Data-Driven)', () => {
@@ -183,14 +196,7 @@ test.describe('FR-12: Access Control & Role-Based Authorization (Data-Driven)', 
 
         case 'web_user_login': {
           const account = testData.accounts[tc.accountKey!];
-          await page.goto(`${testData.urls.web}/login`);
-          const emailInput = page.locator('form div').filter({ hasText: 'Username' }).locator('input');
-          const passwordInput = page.locator('form div').filter({ hasText: 'Mật khẩu' }).locator('input');
-          await emailInput.fill(account.email);
-          await expect(emailInput).toHaveValue(account.email);
-          await passwordInput.fill(account.password);
-          await expect(passwordInput).toHaveValue(account.password);
-          await page.getByRole('button', { name: 'Sign In' }).click();
+          await loginWebUserUI(page, account.email, account.password);
 
           await expect(page).toHaveURL(`${testData.urls.web}/`);
           await expect(page.locator('header')).toContainText(tc.expectedGreeting!);
