@@ -8,10 +8,10 @@ TỔNG HỢP CÁC LINK REPOSITORY & CÔNG DỤNG — HW04 (23120294 - Lê Chí H
        data/fr09-coupons.json, data/fr12-access-control.json và 3 file tests/*.spec.ts).
      + Chứa cấu hình chạy đa trình duyệt (Chromium, Firefox, WebKit) và HTML Report
        (playwright-report/index.html) có metadata "Run by: 23120294".
-     + Chứa Agent Skill (.agents/skills/hw04-playwright-automation/SKILL.md),
-       14 ảnh chụp lỗi SUT (screenshots/bugs/), 2 ảnh chụp GitHub Issues
-       (screenshots/github-issues/), bộ báo cáo (.md, .pdf, .docx) và lịch sử
-       commit (git_commit_log.txt — gồm 9 commits chỉnh sửa file .spec.ts).
+     + Chứa Agent Skill (skill/hw04-playwright-automation/SKILL.md),
+       14 ảnh chụp lỗi SUT (screenshots/bugs/), ảnh chụp GitHub Issues
+       (screenshots/github-issues/github-issues-list.png), bộ báo cáo (.md, .pdf)
+       và lịch sử commit (git_commit_log.txt — gồm 15 commits chỉnh sửa file .spec.ts).
 
 2. Repository Ghi Nhận Lỗi — GitHub Issues (Public — Nhóm KTPM2026)
    - Link trang Issues: https://github.com/KTPM2026/HW04/issues
@@ -36,3 +36,7 @@ TỔNG HỢP CÁC LINK REPOSITORY & CÔNG DỤNG — HW04 (23120294 - Lê Chí H
      + Hệ thống thương mại điện tử EShop (Backend API cổng 3000, Web Storefront
        cổng 5173, Web Admin cổng 5174) dùng làm đối tượng kiểm thử (SUT).
      + Giữ nguyên mã nguồn gốc, không chỉnh sửa code SUT trong quá trình làm HW04.
+
+4. Video Demo YouTube (Unlisted)
+   - Video Demo Task 2 (Automation & Human Review): https://youtu.be/-gPdHo0qobA
+   - Video Demo Agent Skill (hw04-playwright-automation): https://youtu.be/G9EYhlzsyCQ

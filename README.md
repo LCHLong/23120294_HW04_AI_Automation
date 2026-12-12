@@ -4,7 +4,8 @@
 - **Mã số sinh viên (MSSV):** `23120294`
 - **Repository GitHub công khai:** [https://github.com/LCHLong/23120294_HW04_AI_Automation](https://github.com/LCHLong/23120294_HW04_AI_Automation)
 - **Trang GitHub Issues (8 lỗi SUT):** [https://github.com/KTPM2026/HW04/issues](https://github.com/KTPM2026/HW04/issues) (`#11`–`#18`)
-- **Video Demo (YouTube Unlisted):** `<INSERT_YOUTUBE_UNLISTED_LINK>`
+- **Video Demo (YouTube Unlisted - Task 2):** [https://youtu.be/-gPdHo0qobA](https://youtu.be/-gPdHo0qobA)
+- **Video Demo Agent Skill (YouTube Unlisted):** [https://youtu.be/G9EYhlzsyCQ](https://youtu.be/G9EYhlzsyCQ)
 
 ---
 
@@ -13,7 +14,7 @@
 > [!IMPORTANT]
 > **Không mở trực tiếp `playwright-report/index.html` bằng đường dẫn `file://`!**
 > Trình duyệt chặn `<script type="module">` theo chính sách CORS khi mở từ `file://`, dẫn đến màn hình đen.
-> Hãy chạy lệnh sau trong thư mục `hw04-automation/` để xem báo cáo đầy đủ:
+> Hãy chạy lệnh sau trong thư mục `23120294_HW04_AI_Automation_100/` để xem báo cáo đầy đủ:
 > ```bash
 > npx playwright show-report
 > ```
@@ -42,8 +43,8 @@
 | **Số lượt Fail** | 24 (8 / trình duyệt — 100% là lỗi thực sự của SUT, 0 lỗi script, 0 flaky) |
 | **Số lượt Skipped** | 0 |
 | **Số lượt chạy trình duyệt (Browser Runs)** | 9 (3 chức năng × 3 trình duyệt) |
-| **Số lỗi SUT phát hiện** | 8 lỗi thực tế (3 FR-01, 3 FR-09, 2 FR-12 — 14 ảnh chụp trong `screenshots/bugs/`, đã log lên [KTPM2026/HW04#11–18](https://github.com/KTPM2026/HW04/issues)) |
-| **Link Video Demo** | `<INSERT_YOUTUBE_UNLISTED_LINK>` |
+| **Số lỗi SUT phát hiện** | 8 lỗi thực tế (3 FR-01, 3 FR-09, 2 FR-12 — 14 ảnh minh chứng trong `screenshots/bugs/`: 13 ảnh chụp trình duyệt + 1 ảnh terminal API `BUG-FR12-01`, đã log lên [KTPM2026/HW04#11–18](https://github.com/KTPM2026/HW04/issues)) |
+| **Link Video Demo** | Task 2: [https://youtu.be/-gPdHo0qobA](https://youtu.be/-gPdHo0qobA) \| Agent Skill: [https://youtu.be/G9EYhlzsyCQ](https://youtu.be/G9EYhlzsyCQ) |
 
 ---
 
@@ -54,9 +55,9 @@
 | 1 | Task 1 – Chức năng A (FR-01: Đăng ký tài khoản) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
 | 1 | Task 1 – Chức năng B (FR-09: Mã giảm giá) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (33 pass / 9 SUT-bug fail) |
 | 1 | Task 1 – Chức năng C (FR-12: Kiểm soát truy cập) | 25 | 25 | Data-driven JSON (14 ca), >=6 assertion patterns, chạy 3 trình duyệt (36 pass / 6 SUT-bug fail) |
-| 2 | Task 2 – Video Demo (Tiếng Việt, >=5 phút, `whoami`/`hostname`, 1+ AI fix) | 15 | 0 | Kịch bản sẵn sàng tại `docs/demo_video_script_vi.md`; sinh viên tự quay & gắn link trước khi nộp |
-| 3 | Agent Skills (`hw04-playwright-automation`) | 10 | 10 | Skill tái sử dụng tại `.agents/skills/hw04-playwright-automation/SKILL.md` |
-| | **Tổng cộng** | **100** | **85** | *(Cập nhật thành 100 sau khi quay và gắn link Video Demo)* |
+| 2 | Task 2 – Video Demo (Tiếng Việt, >=5 phút, `whoami`/`hostname`, 1+ AI fix) | 15 | 15 | Đã hoàn thành và đăng tải YouTube Unlisted: [https://youtu.be/-gPdHo0qobA](https://youtu.be/-gPdHo0qobA) |
+| 3 | Agent Skills (`hw04-playwright-automation`) | 10 | 10 | Lưu tại `skill/hw04-playwright-automation/SKILL.md`; Video demo: [https://youtu.be/G9EYhlzsyCQ](https://youtu.be/G9EYhlzsyCQ) |
+| | **Tổng cộng** | **100** | **100** | |
 
 ---
 
@@ -64,6 +65,5 @@
 - [Báo cáo chính (Main Report)](docs/main_report.md) ([PDF](docs/main_report.pdf))
 - [Báo cáo Kiểm toán AI & Phê bình AI (AI Audit Report)](docs/ai_audit_report.md) ([PDF](docs/ai_audit_report.pdf))
 - [Báo cáo Lỗi hệ thống (Bug Report)](docs/bug_report.md) ([PDF](docs/bug_report.pdf))
-- [Kịch bản Video Demo (Tiếng Việt)](docs/demo_video_script_vi.md)
-- [Agent Skill tái sử dụng](.agents/skills/hw04-playwright-automation/SKILL.md)
+- [Agent Skill tái sử dụng](skill/hw04-playwright-automation/SKILL.md)
 - [Lịch sử Git Commit](git_commit_log.txt)

@@ -26,14 +26,17 @@ Never guess selectors, routes, or API payloads. Before writing test data or spec
   - **Positive / Happy-path** cases (valid inputs, expected state transitions).
   - **Negative / Validation** cases (empty fields, invalid formats, unauthorized access, boundary violations).
   - **Edge / Security / State** cases (whitespace trimming, special characters/XSS payloads, duplicate entries, stock limits, lockout thresholds).
-- Schema per test case:
+- Schema per test case (flat JSON structure with dynamic prefix support to isolate runs across browsers):
   ```json
   {
-    "id": "TC-FR02-01",
+    "id": "TC01",
     "title": "Descriptive test case title",
-    "type": "positive | negative | edge",
-    "input": { ... },
-    "expected": { ... }
+    "category": "positive | negative | edge",
+    "emailPrefix": "fr01_tc01",
+    "action": "register",
+    "expectedOutcome": "success",
+    "expectedUrl": "/login",
+    "expectedStatus": 200
   }
   ```
 
@@ -43,12 +46,17 @@ Never guess selectors, routes, or API payloads. Before writing test data or spec
   1. Visibility & state: `expect(locator).toBeVisible()`, `toBeDisabled()`, `toBeHidden()`
   2. Text & values: `expect(locator).toContainText(...)`, `toHaveText(...)`, `toHaveValue(...)`
   3. Navigation, counts & API/storage: `expect(page).toHaveURL(...)`, `expect(locator).toHaveCount(...)`, `expect(response.status()).toBe(...)`, `localStorage` checks.
-- Avoid fragile selectors (deep CSS/XPath chains, nth-child) and arbitrary `waitForTimeout(...)`. Prefer `getByRole`, `getByLabel`, `getByPlaceholder`, `getByTestId`, and Playwright auto-waiting assertions.
+- Avoid arbitrary `waitForTimeout(...)` and fragile deep CSS/XPath chains. Prefer semantic locators (`getByRole`, `getByLabel`, `getByPlaceholder`, `getByTestId`), or scoped form/label locators when the SUT lacks `htmlFor`/`data-testid`, paired with Playwright auto-waiting assertions.
 - On unexpected failure or genuine SUT defect, capture a screenshot in `screenshots/bugs/` for the bug report.
 
 ### Step 4: Configure Multi-Browser Execution & Report Attribution
 In `playwright.config.ts`:
-- Define at least 3 projects: `chromium`, `firefox`, `webkit`.
+- Define at least 3 projects: `chromium`, `firefox` (with `firefoxUserPrefs` for local ports `3000,5173,5174` and `network.proxy.type: 0`), and `webkit`, plus `NO_PROXY=localhost,127.0.0.1` to prevent local proxy interference:
+  ```ts
+  process.env.NO_PROXY = process.env.NO_PROXY
+    ? `${process.env.NO_PROXY},localhost,127.0.0.1`
+    : 'localhost,127.0.0.1';
+  ```
 - Enable the HTML reporter (`reporter: [['html', { open: 'never' }]]`) and attach attribution metadata:
   ```ts
   const studentId = process.env.STUDENT_ID || 'STUDENT_ID';
